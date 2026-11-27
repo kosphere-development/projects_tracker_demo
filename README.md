@@ -49,7 +49,7 @@ The home page: every project as a row, every stage as a coloured bar on one shar
 - **Next 14 days** — under the chart, the stages that start or end in the next two weeks, grouped by day.
 
 **Stage details.** Click any bar (or an item in *Next 14 days*) to open its card: dates, length, whether it is done,
-in progress (with days left) or upcoming, the project description, all of its stages with the current one marked
+in progress (with days left) or upcoming, the stage's comment, the project description, all of its stages with the current one marked
 *now*, the team and every environment link.
 
 **A team per stage.** A stage can have its own people for a role — say, other QA on UAT2 — marked *only this stage*;
@@ -79,6 +79,23 @@ The portfolio at a glance: four counters and a table.
 
 ## Project page
 
+Everything about one project on one page, top to bottom:
+
+- **Contact persons** — the team by role; each name opens a contact card with e-mail and phone to copy.
+- **Its own timeline** — the project's stages on a calendar (dragging works here too).
+- **Stages** — one row per stage: **type**, **label** (its own name, e.g. *UAT2*, or *—*), **dates** and
+  **comment**. Click a row to see the stage's team — own roles marked *only this stage*, the rest from the
+  project — and to edit it.
+- **Environments** — DEV, UAT, PROD and so on, each with its links (Grafana, Azure subscriptions, GitHub,
+  CI pipelines, designs, runbooks, status pages…), shown with a fitting icon.
+- **Project links in sections** — see below.
+
+![Project page](docs/img/06-project.png)
+
+With write access, each part has its own **Edit** button — details, stages, people, environments, each links
+section — and projects can be created and deleted. Every save is a commit to the data repository; if someone
+changed the same file on GitHub in the meantime, the app says so instead of overwriting it.
+
 **Project links in sections** — buttons grouped into sections you name yourself: *Jira links* (board, backlog,
 key tickets), *Knowledge links* (wiki, runbooks), *Design*… Links without a section go to **Useful links**.
 Types `jira` and `ticket` get their own icon. Each section has its own *Edit links* — rename it, add or remove
@@ -86,25 +103,11 @@ its links, or delete it — and **+ Add links section** starts a new one.
 
 ![Project links](docs/img/23-project-links.png)
 
+![Editing project links](docs/img/24-project-links-edit.png)
+
 **Ticket keys become links.** Set the Jira address once (Settings → Workspace → *Jira address*, e.g.
 `https://company.atlassian.net`); then keys like `ATLAS-131` in notes open that ticket.
 No Jira login or token is involved — they are plain links, opened in your own browser session (SSO included).
-
-![Editing project links](docs/img/24-project-links-edit.png)
-
-**Stages with comments and teams.** Each stage can carry a comment, shown next to its dates; click a stage to see
-its team (own roles marked *only this stage*, the rest from the project) and edit it.
-
-Everything about one project on one page: description, its own timeline, all stages with dates, the team by role
-(each name opens a contact card with e-mail and phone to copy), and **environments** — DEV, UAT, PROD and so on —
-each with its links (Grafana, Azure subscriptions, GitHub, CI pipelines, designs, runbooks, status pages…),
-shown with a fitting icon.
-
-With write access, each part has its own **Edit** button — details, stages, people, environments — and projects
-can be created and deleted. Every save is a commit to the data repository; if someone changed the same file on
-GitHub in the meantime, the app says so instead of overwriting it.
-
-![Project page](docs/img/06-project.png)
 
 ## Notes
 
@@ -116,6 +119,7 @@ A day-by-day list of what to ask whom — and a quick view of how busy each day 
   when they have notes. The big arrows page **one month** at a time; **Today** brings today back into view.
 - **The chosen day** — its notes with the person and project they are about (both are links), a tick for done
   and, with write access, add / edit / delete. The chosen day is part of the address, so a day can be shared as a link.
+- **Ticket keys** like `ATLAS-131` link to Jira when the workspace has a Jira address.
 - **Several lines and lists** — Shift+Enter starts a new line (Enter saves); lines starting with `- ` or `1. `
   are shown as a list.
 - On a **person's page** their open notes are listed: what to ask them next time you meet.
@@ -173,11 +177,12 @@ and opens a project, a person or an environment link straight from the results. 
 
 ## Settings
 
-- **General** — the workspace name.
+- **Workspace** — the workspace name and the optional **Jira address** (ticket keys in notes then link to Jira).
 - **Stage types** — name and colour of each type used on the timeline.
 - **Roles** — the roles people can have; *primary* roles are shown as project leads.
 - **Automatic data check** — installs the data check bot (see [below](#automatic-fixes-add-the-data-check-bot-to-your-repository)).
 - **Connection** — which repository and branch are open, and whether you can edit.
+- **Notes repository** — where your own notes are kept (see [Private notes](#private-notes-a-repository-of-your-own)).
 
 ![Settings](docs/img/11-settings.png)
 
