@@ -106,11 +106,14 @@ Project knowledge is shared; notes are often personal. So the data can live in *
 - the **shared** one (*knowledge sharing*) — projects, people, catalogs. Everyone who opens the tracker reads it;
 - a **notes repository of your own** (*private notes*) — only your notes, read and written there and nowhere else.
 
-With one repository everything stays together, as before. People who only want to look at the projects need
-nothing else; whoever wants private notes creates a repository (private is fine), and nobody writes notes into the
-shared one any more.
+People who only want to look at the projects need nothing else. When you connect **with a token**, notes are
+always your own: the Notes page invites you to set your notes repository, and notes are never written to the
+shared one. Without a token (like this public demo) the shared repository's notes are shown read-only.
 
-**Setting it up** — Settings → *Notes repository*: enter the repository (`owner/name` or a link) and, if needed,
+![Invitation on the Notes page](docs/img/22-notes-invite.png)
+
+**Setting it up** — on the Notes page (above), in the *Private notes* block on Connect, or in
+Settings → *Notes repository*: enter the repository (`owner/name` or a link) and, if needed,
 a token for it. The tracker checks it can read the repository before using it; an empty one is fine.
 
 ![Notes repository in Settings](docs/img/19-notes-repo-settings.png)
@@ -124,8 +127,8 @@ only to api.github.com.
 
 The Notes page then shows where your notes are kept; the shared repository's notes are not shown, and new notes
 go only to your repository. Problems in your notes files link to your repository, and *Fix and commit* writes there.
-The setting is saved in this browser for this shared repository; *Keep notes in the shared repository again*
-switches back (your notes stay in your repository, just not shown).
+The setting is saved in this browser for this shared repository; *Stop using this notes repository* removes it
+(your notes stay in that repository, just not shown until you set it again).
 
 ![Notes from the private repository](docs/img/21-notes-private.png)
 
