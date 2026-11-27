@@ -11,8 +11,8 @@ stages:
   - { type: dev, start: 2026-07-27, end: 2026-10-16 }
   - { type: integration, start: 2026-10-12, end: 2026-10-30 }
   - { type: acceptance, label: UAT1, start: 2026-11-02, end: 2026-11-20 }
-  - { type: acceptance, label: UAT2, start: 2026-11-23, end: 2026-12-11 }
-  - { type: security, label: Pen test, start: 2026-12-07, end: 2026-12-18 }
+  - { type: acceptance, label: UAT2, start: 2026-11-23, end: 2026-12-11, roles: { qa: [ yuki, diego ], ba: sofia } }
+  - { type: security, label: Pen test, start: 2026-12-07, end: 2026-12-18, roles: { security: [ fatima, peter ] } }
   - { type: prod, label: Go-live, start: 2026-12-21, end: 2027-02-26 }
   - { type: hypercare, start: 2027-03-01, end: 2027-03-26 }
 roles:

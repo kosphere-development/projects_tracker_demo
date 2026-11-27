@@ -47,7 +47,11 @@ The home page: every project as a row, every stage as a coloured bar on one shar
 
 **Stage details.** Click any bar (or an item in *Next 14 days*) to open its card: dates, length, whether it is done,
 in progress (with days left) or upcoming, the project description, all of its stages with the current one marked
-*now*, the whole team by role, and every environment link.
+*now*, the team and every environment link.
+
+**A team per stage.** A stage can have its own people for a role — say, other QA on UAT2 — marked *only this stage*;
+every other role comes from the project. Roles nobody holds are listed on one *Not assigned* line with **Assign**,
+which opens the stage editor (*Team for this stage*).
 
 ![Stage details](docs/img/02-timeline-stage-details.png)
 
@@ -352,8 +356,8 @@ stages:
   - { type: dev, start: 2026-07-27, end: 2026-10-16 }
   - { type: integration, start: 2026-10-12, end: 2026-10-30 }
   - { type: acceptance, label: UAT1, start: 2026-11-02, end: 2026-11-20 }
-  - { type: acceptance, label: UAT2, start: 2026-11-23, end: 2026-12-11 }
-  - { type: security, label: Pen test, start: 2026-12-07, end: 2026-12-18 }
+  - { type: acceptance, label: UAT2, start: 2026-11-23, end: 2026-12-11, roles: { qa: [ yuki, diego ], ba: sofia } }
+  - { type: security, label: Pen test, start: 2026-12-07, end: 2026-12-18, roles: { security: [ fatima, peter ] } }
   - { type: prod, label: Go-live, start: 2026-12-21, end: 2027-02-26 }
   - { type: hypercare, start: 2027-03-01, end: 2027-03-26 }
 roles:
@@ -400,6 +404,7 @@ stages:
 | `stages[].start`, `stages[].end` | yes | First and last day of the stage. |
 | `stages[].type` | no | A stage type id: gives the colour and the name. |
 | `stages[].label` | no | The stage's own name (*UAT2*, *Go-live*); shown instead of the type's name. |
+| `stages[].roles` | no | The team for this stage only, like the project's `roles`. A role set here replaces the project's for this stage; other roles come from the project. |
 | `roles` | no | Role id → one person id, or a list of them. |
 | `envs` | no | Environment name (`dev`, `uat`, `prod`, any other) → list of links, shown in this order. |
 | `envs.*[].type` | yes | `grafana` `azure` `github` `ci` `docs` `design` `vault` `jira` `ticket` `link` get their own icon; any other word works too. |
