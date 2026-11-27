@@ -19,6 +19,7 @@ default — everything in it (companies, people, contacts, links, ids) is fictio
 - [Projects](#projects)
 - [Project page](#project-page)
 - [Notes](#notes)
+- [Private notes: a repository of your own](#private-notes-a-repository-of-your-own)
 - [People](#people)
 - [Search](#search)
 - [Settings](#settings)
@@ -97,6 +98,36 @@ A day-by-day list of what to ask whom — and a quick view of how busy each day 
 - On a **person's page** their open notes are listed: what to ask them next time you meet.
 
 ![Notes](docs/img/09-notes.png)
+
+## Private notes: a repository of your own
+
+Project knowledge is shared; notes are often personal. So the data can live in **two repositories**:
+
+- the **shared** one (*knowledge sharing*) — projects, people, catalogs. Everyone who opens the tracker reads it;
+- a **notes repository of your own** (*private notes*) — only your notes, read and written there and nowhere else.
+
+With one repository everything stays together, as before. People who only want to look at the projects need
+nothing else; whoever wants private notes creates a repository (private is fine), and nobody writes notes into the
+shared one any more.
+
+**Setting it up** — Settings → *Notes repository*: enter the repository (`owner/name` or a link) and, if needed,
+a token for it. The tracker checks it can read the repository before using it; an empty one is fine.
+
+![Notes repository in Settings](docs/img/19-notes-repo-settings.png)
+
+**Which token.** A fine-grained GitHub token covers repositories of **one owner**. A notes repository in the same
+organisation as the shared one can use the token you already have — leave the field empty. One in your personal
+account needs its own token (*Contents: Read and write* on that repository). Both stay in your browser and are sent
+only to api.github.com.
+
+![Notes repository set](docs/img/20-notes-repo-set.png)
+
+The Notes page then shows where your notes are kept; the shared repository's notes are not shown, and new notes
+go only to your repository. Problems in your notes files link to your repository, and *Fix and commit* writes there.
+The setting is saved in this browser for this shared repository; *Keep notes in the shared repository again*
+switches back (your notes stay in your repository, just not shown).
+
+![Notes from the private repository](docs/img/21-notes-private.png)
 
 ## People
 
