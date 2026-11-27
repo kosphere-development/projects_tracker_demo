@@ -87,6 +87,9 @@ No Jira login or token is involved — they are plain links, opened in your own 
 
 ![Editing project links](docs/img/24-project-links-edit.png)
 
+**Stages with comments and teams.** Each stage can carry a comment, shown next to its dates; click a stage to see
+its team (own roles marked *only this stage*, the rest from the project) and edit it.
+
 Everything about one project on one page: description, its own timeline, all stages with dates, the team by role
 (each name opens a contact card with e-mail and phone to copy), and **environments** — DEV, UAT, PROD and so on —
 each with its links (Grafana, Azure subscriptions, GitHub, CI pipelines, designs, runbooks, status pages…),
@@ -356,7 +359,7 @@ stages:
   - { type: dev, start: 2026-07-27, end: 2026-10-16 }
   - { type: integration, start: 2026-10-12, end: 2026-10-30 }
   - { type: acceptance, label: UAT1, start: 2026-11-02, end: 2026-11-20 }
-  - { type: acceptance, label: UAT2, start: 2026-11-23, end: 2026-12-11, roles: { qa: [ yuki, diego ], ba: sofia } }
+  - { type: acceptance, label: UAT2, start: 2026-11-23, end: 2026-12-11, comment: "Second round: card payments and refunds", roles: { qa: [ yuki, diego ], ba: sofia } }
   - { type: security, label: Pen test, start: 2026-12-07, end: 2026-12-18, roles: { security: [ fatima, peter ] } }
   - { type: prod, label: Go-live, start: 2026-12-21, end: 2027-02-26 }
   - { type: hypercare, start: 2027-03-01, end: 2027-03-26 }
@@ -404,6 +407,7 @@ stages:
 | `stages[].start`, `stages[].end` | yes | First and last day of the stage. |
 | `stages[].type` | no | A stage type id: gives the colour and the name. |
 | `stages[].label` | no | The stage's own name (*UAT2*, *Go-live*); shown instead of the type's name. |
+| `stages[].comment` | no | Free text about the stage (scope, risks…), shown next to its dates and in its details. |
 | `stages[].roles` | no | The team for this stage only, like the project's `roles`. A role set here replaces the project's for this stage; other roles come from the project. |
 | `roles` | no | Role id → one person id, or a list of them. |
 | `envs` | no | Environment name (`dev`, `uat`, `prod`, any other) → list of links, shown in this order. |
