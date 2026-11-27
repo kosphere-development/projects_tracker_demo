@@ -1,0 +1,37 @@
+# Notes tab demo data (fictional). One file per month; notes grouped by day.
+2026-11-03:
+  - { text: Ask for read access to the CRM export, person: daniel, project: orion-crm, done: true }
+2026-11-05:
+  - { text: Which payment providers are in scope for phase 2?, person: amara, project: atlas-payments, done: true }
+  - { text: Agree on the load-test targets, person: arjun, project: atlas-payments, done: true }
+2026-11-10:
+  - { text: Check whether UAT data can be refreshed weekly, person: hanna, project: nova-mobile, done: true }
+  - { text: Who signs off the migration runbook?, person: marcus, project: orion-crm }
+  - { text: Book a room for the architecture review, done: true }
+2026-11-12:
+  - Ask the vendor for the updated SLA document
+2026-11-17:
+  - { text: Get the list of legacy invoices to archive, person: nadia, project: legacy-billing-sunset, done: true }
+  - { text: Ask about VPN access for the new contractors, person: ivan }
+2026-11-19:
+  - { text: Is the push provider contract renewed?, person: kenji, project: mercury-notifications, done: true }
+2026-11-20:
+  - { text: Align release dates with marketing, person: sofia, project: aurora-website, done: true }
+  - { text: Ask for staging credentials rotation date, person: chloe, project: pegasus-api, done: true }
+  - { text: Confirm translation budget, person: olivia, project: aurora-website, done: true }
+  - { text: Review accessibility findings, person: noah, project: aurora-website, done: true }
+2026-11-24:
+  - { text: Which search ranking metrics matter most?, person: lena, project: kepler-search, done: true }
+  - { text: Ask about the data retention policy, person: peter, project: helios-data }
+2026-11-25:
+  - { text: Does the HR suite need SSO from day one?, person: rahul, project: polaris-hr, done: true }
+2026-11-27:
+  - { text: Ask about access to UAT for the QA team, person: diego, project: nova-mobile }
+  - { text: Who approves the production deploy window?, person: marcus, project: atlas-payments }
+  - { text: Confirm the pen-test scope, person: fatima, project: andromeda-sso, done: true }
+  - { text: Request sample IoT telemetry files, person: tomas, project: zephyr-iot }
+  - { text: Check the demo date with the client, person: amara }
+  - Send the weekly status summary
+2026-11-30:
+  - { text: Ask for the final list of report templates, person: lena, project: cassini-reporting }
+  - { text: Will the warehouse team join the pilot?, person: aisha, project: sirius-logistics }

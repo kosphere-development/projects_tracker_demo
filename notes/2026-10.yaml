@@ -1,0 +1,9 @@
+# Notes tab demo data (fictional). One file per month; notes grouped by day.
+# Each note: text, and optionally person (people.yaml id), project (projects/<id>.yaml) and done.
+2026-10-26:
+  - { text: Kick-off agenda for Helios Data Platform, person: samuel, project: helios-data, done: true }
+2026-10-28:
+  - { text: Ask about the budget for Q1 hiring, person: olivia, done: true }
+  - { text: Confirm the security review slot, person: fatima, project: andromeda-sso, done: true }
+2026-10-30:
+  - { text: Collect feedback on the new dashboard mockups, person: mei, project: comet-analytics, done: true }

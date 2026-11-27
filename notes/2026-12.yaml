@@ -1,0 +1,22 @@
+# Notes tab demo data (fictional). One file per month; notes grouped by day.
+2026-12-01:
+  - { text: Ask about model evaluation datasets, person: samuel, project: lyra-ai }
+2026-12-02:
+  - { text: Who owns the ERP cut-over checklist?, person: lucas, project: titan-erp }
+  - { text: Confirm UAT2 start date, person: yuki, project: vega-portal }
+  - { text: Ask for the customer portal brand assets, person: mei, project: vega-portal }
+2026-12-04:
+  - { text: Check certificate expiry dates, person: chloe }
+  - { text: Prepare questions for the quarterly review, person: olivia }
+2026-12-08:
+  - { text: Ask about the freeze period before holidays, person: marcus }
+  - { text: Agree on on-call rotation for December, person: arjun }
+  - { text: Get the go-live checklist sign-off, person: daniel, project: orion-crm }
+  - { text: Ask the API partners about rate-limit changes, person: rahul, project: pegasus-api }
+2026-12-10:
+  - { text: Demo of the analytics dashboards, project: comet-analytics }
+2026-12-15:
+  - { text: Ask about access to the production logs, person: ivan, project: helios-data }
+  - { text: Collect holiday availability from the team, person: kenji }
+2026-12-18:
+  - { text: Year-end retrospective topics, person: sofia }
