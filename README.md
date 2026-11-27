@@ -423,7 +423,9 @@ Because it is all git:
 
 ## Using your own data
 
-1. Create a repository (private is fine). When it is empty, the app offers to create the starter files.
+1. Create a repository (private is fine). If it is empty, the tracker fills it with a small starter set by itself —
+   one example project with stages around today, one person, roles and stage types — so there is something to see.
+   An empty notes repository likewise gets a short `notes/README.md` and a first note.
 2. Open [tracker.kosphere.com](https://tracker.kosphere.com), choose **Connect**, and enter the repository and a
    GitHub token limited to it (*Contents: Read* to view, *Read and write* to edit).
    The token stays in your browser and is sent only to GitHub.
