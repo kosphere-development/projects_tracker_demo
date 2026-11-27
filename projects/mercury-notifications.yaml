@@ -1,0 +1,23 @@
+name: Mercury Notifications
+description: "Push, SMS and e-mail notifications service"
+stages:
+  - { type: dev, start: 2026-11-16, end: 2026-12-04 }
+  - { type: acceptance, start: 2026-12-07, end: 2026-12-11 }
+  - { type: prod, start: 2026-12-14, end: 2026-12-18 }
+roles:
+  pm: daniel
+  team_lead: aisha
+  devops: ivan
+envs:
+  dev:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/mercury-notifications-dev" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/0149afc2-2b53-1e40-4fc6-4894679a6e5d", label: Subscription DEV }
+    - { type: github, url: "https://github.com/demo-org/mercury-notifications" }
+    - { type: ci, url: "https://ci.demo.example.com/mercury-notifications", label: Pipelines }
+    - { type: design, url: "https://design.demo.example.com/mercury-notifications", label: Designs }
+  prod:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/mercury-notifications-prod" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/35843b48-6899-2909-fb1e-3e677277a30d", label: Subscription PROD }
+    - { type: vault, url: "https://vault.demo.example.com/ui/vault/secrets/mercury-notifications" }
+    - { type: docs, url: "https://docs.demo.example.com/mercury-notifications/runbook", label: Runbook }
+    - { type: link, url: "https://status.demo.example.com/mercury-notifications", label: Status page }

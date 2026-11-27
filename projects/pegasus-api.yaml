@@ -1,0 +1,33 @@
+name: Pegasus Public API
+description: Public API and developer portal for partners
+stages:
+  - { type: design, label: API design, start: 2026-07-06, end: 2026-08-14 }
+  - { type: dev, label: v1, start: 2026-08-17, end: 2026-11-27 }
+  - { type: pilot, label: Partner beta, start: 2026-11-16, end: 2027-01-29 }
+  - { type: dev, label: v1.1, start: 2026-12-07, end: 2027-02-12 }
+  - { type: security, start: 2027-01-25, end: 2027-02-12 }
+  - { type: prod, label: GA, start: 2027-02-15, end: 2027-04-30 }
+roles:
+  head: marcus
+  pm: sofia
+  architect: rahul
+  team_lead: lucas
+  devops: chloe
+  qa: yuki
+  security: peter
+envs:
+  dev:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/pegasus-api-dev" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/d2de591c-126e-ca8f-ff14-cb9ba0102caa", label: Subscription DEV }
+    - { type: github, url: "https://github.com/demo-org/pegasus-api" }
+    - { type: ci, url: "https://ci.demo.example.com/pegasus-api", label: Pipelines }
+    - { type: design, url: "https://design.demo.example.com/pegasus-api", label: Designs }
+  uat:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/pegasus-api-uat" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/21e024e4-d042-b0d4-ddf1-9e6b7ce0e1aa", label: Subscription UAT }
+  prod:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/pegasus-api-prod" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/4961fd49-546b-64d6-6bc0-8b92b01a8cbd", label: Subscription PROD }
+    - { type: vault, url: "https://vault.demo.example.com/ui/vault/secrets/pegasus-api" }
+    - { type: docs, url: "https://docs.demo.example.com/pegasus-api/runbook", label: Runbook }
+    - { type: link, url: "https://status.demo.example.com/pegasus-api", label: Status page }

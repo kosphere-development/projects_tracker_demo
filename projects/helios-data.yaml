@@ -1,0 +1,33 @@
+name: Helios Data Platform
+description: Central lakehouse and reporting layer
+stages:
+  - { type: discovery, start: 2026-04-06, end: 2026-05-08 }
+  - { type: dev, label: Ingestion, start: 2026-05-11, end: 2026-08-28 }
+  - { type: dev, label: Modelling, start: 2026-08-31, end: 2026-11-06 }
+  - { type: integration, label: Source systems, start: 2026-11-09, end: 2026-12-18 }
+  - { type: acceptance, start: 2027-01-11, end: 2027-02-05 }
+  - { type: prod, start: 2027-02-08, end: 2027-05-28 }
+roles:
+  head: olivia
+  pm: sofia
+  architect: samuel
+  data: [ nadia, samuel ]
+  team_lead: lucas
+  sre: arjun
+  qa: diego
+envs:
+  dev:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/helios-data-dev" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/a0b354ba-8a42-dc25-62cf-790bbfc530d5", label: Subscription DEV }
+    - { type: github, url: "https://github.com/demo-org/helios-data" }
+    - { type: ci, url: "https://ci.demo.example.com/helios-data", label: Pipelines }
+    - { type: design, url: "https://design.demo.example.com/helios-data", label: Designs }
+  uat:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/helios-data-uat" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/badb5db4-4c31-8c7e-9ad0-940e58f15a54", label: Subscription UAT }
+  prod:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/helios-data-prod" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/6e23b1fc-a00e-381c-b11e-67de5e383f30", label: Subscription PROD }
+    - { type: vault, url: "https://vault.demo.example.com/ui/vault/secrets/helios-data" }
+    - { type: docs, url: "https://docs.demo.example.com/helios-data/runbook", label: Runbook }
+    - { type: link, url: "https://status.demo.example.com/helios-data", label: Status page }

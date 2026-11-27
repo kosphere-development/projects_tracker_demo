@@ -1,0 +1,29 @@
+name: Lyra AI Assistant
+description: AI assistant for the support team
+stages:
+  - { type: discovery, label: Research & prototypes, start: 2026-11-02, end: 2026-12-18 }
+  - { type: design, start: 2027-01-04, end: 2027-02-05 }
+  - { type: dev, start: 2027-02-08, end: 2027-05-14 }
+  - { type: pilot, start: 2027-05-17, end: 2027-06-25 }
+roles:
+  head: marcus
+  pm: sofia
+  architect: rahul
+  data: samuel
+  designer: mei
+envs:
+  dev:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/lyra-ai-dev" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/073858c2-e33a-0193-2d18-74e14f5c8cf6", label: Subscription DEV }
+    - { type: github, url: "https://github.com/demo-org/lyra-ai" }
+    - { type: ci, url: "https://ci.demo.example.com/lyra-ai", label: Pipelines }
+    - { type: design, url: "https://design.demo.example.com/lyra-ai", label: Designs }
+  uat:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/lyra-ai-uat" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/b2ea2c2b-6d5f-9433-b147-4f77423c6995", label: Subscription UAT }
+  prod:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/lyra-ai-prod" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/0e6c6b93-20fd-2e90-ad0e-ca2664ec2c1f", label: Subscription PROD }
+    - { type: vault, url: "https://vault.demo.example.com/ui/vault/secrets/lyra-ai" }
+    - { type: docs, url: "https://docs.demo.example.com/lyra-ai/runbook", label: Runbook }
+    - { type: link, url: "https://status.demo.example.com/lyra-ai", label: Status page }

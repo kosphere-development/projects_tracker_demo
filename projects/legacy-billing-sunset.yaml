@@ -1,0 +1,21 @@
+name: Legacy Billing Sunset
+description: Retiring the old billing system
+stages:
+  - { type: maintenance, label: Read-only mode, start: 2026-07-01, end: 2027-02-26 }
+  - { label: Archive & export, start: 2027-01-04, end: 2027-02-26 }
+  - { label: Decommission, start: 2027-03-01, end: 2027-03-12 }
+roles:
+  head: olivia
+  pm: amara
+  sre: arjun
+  data: nadia
+envs:
+  prod:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/legacy-billing-sunset-prod" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/d52b0a72-3422-45b0-fedd-599a94fea146", label: Subscription PROD }
+    - { type: github, url: "https://github.com/demo-org/legacy-billing-sunset" }
+    - { type: ci, url: "https://ci.demo.example.com/legacy-billing-sunset", label: Pipelines }
+    - { type: design, url: "https://design.demo.example.com/legacy-billing-sunset", label: Designs }
+    - { type: vault, url: "https://vault.demo.example.com/ui/vault/secrets/legacy-billing-sunset" }
+    - { type: docs, url: "https://docs.demo.example.com/legacy-billing-sunset/runbook", label: Runbook }
+    - { type: link, url: "https://status.demo.example.com/legacy-billing-sunset", label: Status page }

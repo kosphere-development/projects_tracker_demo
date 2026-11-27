@@ -1,0 +1,10 @@
+- { id: discovery, name: Discovery, color: purple }
+- { id: design, name: Design, color: pink }
+- { id: dev, name: Development, color: blue }
+- { id: integration, name: Integration, color: cyan }
+- { id: acceptance, name: Acceptance, color: orange }
+- { id: security, name: Security review, color: red }
+- { id: pilot, name: Pilot, color: teal }
+- { id: prod, name: Production, color: green }
+- { id: hypercare, name: Hypercare, color: emerald }
+- { id: maintenance, name: Maintenance, color: slate }

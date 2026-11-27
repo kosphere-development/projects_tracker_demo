@@ -1,0 +1,22 @@
+name: Comet Analytics Dashboards
+description: Sales dashboards — delivered
+stages:
+  - { type: discovery, start: 2026-01-05, end: 2026-01-23 }
+  - { type: dev, start: 2026-01-26, end: 2026-05-15 }
+  - { type: acceptance, start: 2026-05-18, end: 2026-06-12 }
+  - { type: prod, start: 2026-06-15, end: 2026-07-31 }
+  - { type: hypercare, start: 2026-08-03, end: 2026-09-11 }
+roles:
+  head: marcus
+  pm: daniel
+  data: nadia
+envs:
+  prod:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/comet-analytics-prod" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/ddf0656f-66c7-1651-dbb5-449e8e45a6ca", label: Subscription PROD }
+    - { type: github, url: "https://github.com/demo-org/comet-analytics" }
+    - { type: ci, url: "https://ci.demo.example.com/comet-analytics", label: Pipelines }
+    - { type: design, url: "https://design.demo.example.com/comet-analytics", label: Designs }
+    - { type: vault, url: "https://vault.demo.example.com/ui/vault/secrets/comet-analytics" }
+    - { type: docs, url: "https://docs.demo.example.com/comet-analytics/runbook", label: Runbook }
+    - { type: link, url: "https://status.demo.example.com/comet-analytics", label: Status page }

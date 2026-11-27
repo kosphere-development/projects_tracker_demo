@@ -1,0 +1,35 @@
+name: Titan ERP Upgrade
+description: Upgrade of finance and supply chain ERP
+stages:
+  - { type: discovery, start: 2026-01-12, end: 2026-02-27 }
+  - { type: dev, label: Build, start: 2026-03-02, end: 2026-09-25 }
+  - { type: integration, start: 2026-09-28, end: 2026-10-30 }
+  - { type: acceptance, label: CAT, start: 2026-11-02, end: 2026-12-11 }
+  - { label: Year-end freeze, start: 2026-12-14, end: 2027-01-08 }
+  - { type: acceptance, label: UAT, start: 2027-01-11, end: 2027-02-05 }
+  - { type: prod, label: Go-live, start: 2027-02-08, end: 2027-03-31 }
+roles:
+  head: olivia
+  pm: amara
+  delivery: kenji
+  ba: [ lena, sofia ]
+  architect: ingrid
+  team_lead: tomas
+  qa: hanna
+  devops: ivan
+envs:
+  dev:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/titan-erp-dev" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/be9dd6e3-0cf8-3cca-b5e2-3021aa21409c", label: Subscription DEV }
+    - { type: github, url: "https://github.com/demo-org/titan-erp" }
+    - { type: ci, url: "https://ci.demo.example.com/titan-erp", label: Pipelines }
+    - { type: design, url: "https://design.demo.example.com/titan-erp", label: Designs }
+  uat:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/titan-erp-uat" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/e4538bbb-2903-ec68-3113-49fa505ed275", label: Subscription UAT }
+  prod:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/titan-erp-prod" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/0e6b5f04-56ac-8f78-7612-662346b1fd54", label: Subscription PROD }
+    - { type: vault, url: "https://vault.demo.example.com/ui/vault/secrets/titan-erp" }
+    - { type: docs, url: "https://docs.demo.example.com/titan-erp/runbook", label: Runbook }
+    - { type: link, url: "https://status.demo.example.com/titan-erp", label: Status page }

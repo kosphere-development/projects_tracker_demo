@@ -1,0 +1,32 @@
+name: Vega Customer Portal
+description: Self-service portal for business customers
+stages:
+  - { type: design, start: 2026-02-02, end: 2026-03-13 }
+  - { type: dev, start: 2026-03-16, end: 2026-07-31 }
+  - { type: acceptance, label: UAT, start: 2026-08-03, end: 2026-09-11 }
+  - { type: prod, label: Launch, start: 2026-09-28, end: 2026-10-30 }
+  - { type: hypercare, start: 2026-11-02, end: 2026-12-18 }
+  - { type: maintenance, start: 2026-12-21, end: 2027-06-30 }
+roles:
+  head: olivia
+  pm: daniel
+  designer: noah
+  team_lead: tomas
+  sre: arjun
+  qa: yuki
+envs:
+  dev:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/vega-portal-dev" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/98d88229-0883-00ff-a21b-33645d412e52", label: Subscription DEV }
+    - { type: github, url: "https://github.com/demo-org/vega-portal" }
+    - { type: ci, url: "https://ci.demo.example.com/vega-portal", label: Pipelines }
+    - { type: design, url: "https://design.demo.example.com/vega-portal", label: Designs }
+  uat:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/vega-portal-uat" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/4e0c3180-2b3d-1ef0-a995-930b49fd1a1b", label: Subscription UAT }
+  prod:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/vega-portal-prod" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/88d8ac1c-94bf-2935-905f-b078d3b0e44a", label: Subscription PROD }
+    - { type: vault, url: "https://vault.demo.example.com/ui/vault/secrets/vega-portal" }
+    - { type: docs, url: "https://docs.demo.example.com/vega-portal/runbook", label: Runbook }
+    - { type: link, url: "https://status.demo.example.com/vega-portal", label: Status page }

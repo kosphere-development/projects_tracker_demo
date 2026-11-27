@@ -1,0 +1,29 @@
+name: Zephyr IoT Gateway
+description: Edge gateway for factory sensors
+stages:
+  - { type: dev, start: 2026-05-18, end: 2026-10-23 }
+  - { type: security, label: Security review, start: 2026-10-26, end: 2026-12-04 }
+  - { type: pilot, label: Factory pilot, start: 2026-12-07, end: 2027-02-26 }
+  - { type: prod, start: 2027-03-01, end: 2027-06-30 }
+roles:
+  head: marcus
+  pm: daniel
+  architect: ingrid
+  security: [ peter, fatima ]
+  sre: chloe
+envs:
+  dev:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/zephyr-iot-dev" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/6097e9d6-d917-9a14-3e5c-2837ed28eec0", label: Subscription DEV }
+    - { type: github, url: "https://github.com/demo-org/zephyr-iot" }
+    - { type: ci, url: "https://ci.demo.example.com/zephyr-iot", label: Pipelines }
+    - { type: design, url: "https://design.demo.example.com/zephyr-iot", label: Designs }
+  uat:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/zephyr-iot-uat" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/69084de1-7505-cc4f-3fa6-3d2213f61f4e", label: Subscription UAT }
+  prod:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/zephyr-iot-prod" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/537a5184-36d5-ec75-d73c-74806b176ff5", label: Subscription PROD }
+    - { type: vault, url: "https://vault.demo.example.com/ui/vault/secrets/zephyr-iot" }
+    - { type: docs, url: "https://docs.demo.example.com/zephyr-iot/runbook", label: Runbook }
+    - { type: link, url: "https://status.demo.example.com/zephyr-iot", label: Status page }

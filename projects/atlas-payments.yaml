@@ -1,0 +1,37 @@
+name: Atlas Payments Gateway
+description: Card and instant payments for all channels
+stages:
+  - { type: discovery, start: 2026-06-01, end: 2026-06-26 }
+  - { type: design, start: 2026-06-22, end: 2026-07-24 }
+  - { type: dev, start: 2026-07-27, end: 2026-10-16 }
+  - { type: integration, start: 2026-10-12, end: 2026-10-30 }
+  - { type: acceptance, label: UAT1, start: 2026-11-02, end: 2026-11-20 }
+  - { type: acceptance, label: UAT2, start: 2026-11-23, end: 2026-12-11 }
+  - { type: security, label: Pen test, start: 2026-12-07, end: 2026-12-18 }
+  - { type: prod, label: Go-live, start: 2026-12-21, end: 2027-02-26 }
+  - { type: hypercare, start: 2027-03-01, end: 2027-03-26 }
+roles:
+  head: olivia
+  pm: amara
+  ba: lena
+  architect: rahul
+  team_lead: tomas
+  devops: ivan
+  qa: [ hanna, diego ]
+  security: fatima
+envs:
+  dev:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/atlas-payments-dev" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/c2441295-7bc9-b64f-9e34-eec2acf6012b", label: Subscription DEV }
+    - { type: github, url: "https://github.com/demo-org/atlas-payments" }
+    - { type: ci, url: "https://ci.demo.example.com/atlas-payments", label: Pipelines }
+    - { type: design, url: "https://design.demo.example.com/atlas-payments", label: Designs }
+  uat:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/atlas-payments-uat" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/96b4b1c2-fa06-4a1c-74cb-bc364e376e46", label: Subscription UAT }
+  prod:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/atlas-payments-prod" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/fa59dd3f-bba5-2e6c-4d95-22df869046ca", label: Subscription PROD }
+    - { type: vault, url: "https://vault.demo.example.com/ui/vault/secrets/atlas-payments" }
+    - { type: docs, url: "https://docs.demo.example.com/atlas-payments/runbook", label: Runbook }
+    - { type: link, url: "https://status.demo.example.com/atlas-payments", label: Status page }

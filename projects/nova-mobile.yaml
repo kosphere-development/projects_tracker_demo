@@ -1,0 +1,32 @@
+name: Nova Mobile Banking
+description: New iOS and Android app for retail customers
+stages:
+  - { type: discovery, start: 2026-08-03, end: 2026-08-28 }
+  - { type: design, start: 2026-08-24, end: 2026-10-02 }
+  - { type: dev, label: Sprint 1–6, start: 2026-09-28, end: 2027-01-15 }
+  - { type: acceptance, label: CAT, start: 2027-01-18, end: 2027-02-12 }
+  - { type: pilot, label: Staff pilot, start: 2027-02-15, end: 2027-03-12 }
+  - { type: prod, label: App Store release, start: 2027-03-15, end: 2027-06-30 }
+roles:
+  head: marcus
+  pm: daniel
+  designer: [ mei, noah ]
+  team_lead: aisha
+  devops: chloe
+  qa: yuki
+envs:
+  dev:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/nova-mobile-dev" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/c4950e6e-30ca-23d9-a3a9-6dae57f21891", label: Subscription DEV }
+    - { type: github, url: "https://github.com/demo-org/nova-mobile" }
+    - { type: ci, url: "https://ci.demo.example.com/nova-mobile", label: Pipelines }
+    - { type: design, url: "https://design.demo.example.com/nova-mobile", label: Designs }
+  qa:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/nova-mobile-qa" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/12295828-827b-a1bb-8b04-6d3d7cd29fbd", label: Subscription QA }
+  prod:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/nova-mobile-prod" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/f22fcbe0-f3b4-0cc2-99e1-af873c1c8eca", label: Subscription PROD }
+    - { type: vault, url: "https://vault.demo.example.com/ui/vault/secrets/nova-mobile" }
+    - { type: docs, url: "https://docs.demo.example.com/nova-mobile/runbook", label: Runbook }
+    - { type: link, url: "https://status.demo.example.com/nova-mobile", label: Status page }

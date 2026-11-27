@@ -1,0 +1,26 @@
+name: Aurora Corporate Website
+description: New brand and website
+stages:
+  - { type: discovery, start: 2026-10-05, end: 2026-10-30 }
+  - { type: design, label: Brand & UX, start: 2026-11-02, end: 2026-12-18 }
+  - { type: dev, start: 2027-01-04, end: 2027-02-26 }
+  - { type: acceptance, start: 2027-03-01, end: 2027-03-12 }
+  - { type: prod, label: Launch, start: 2027-03-15, end: 2027-03-19 }
+roles:
+  head: olivia
+  pm: sofia
+  designer: [ mei, noah ]
+  team_lead: aisha
+envs:
+  dev:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/aurora-website-dev" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/3eaec32a-a490-43c6-6d5f-3e0d065869cf", label: Subscription DEV }
+    - { type: github, url: "https://github.com/demo-org/aurora-website" }
+    - { type: ci, url: "https://ci.demo.example.com/aurora-website", label: Pipelines }
+    - { type: design, url: "https://design.demo.example.com/aurora-website", label: Designs }
+  prod:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/aurora-website-prod" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/c5ee4e51-5e68-7c79-164e-6739099a93dc", label: Subscription PROD }
+    - { type: vault, url: "https://vault.demo.example.com/ui/vault/secrets/aurora-website" }
+    - { type: docs, url: "https://docs.demo.example.com/aurora-website/runbook", label: Runbook }
+    - { type: link, url: "https://status.demo.example.com/aurora-website", label: Status page }

@@ -1,0 +1,12 @@
+- { id: head, name: Head of Project, primary: true }
+- { id: pm, name: Project Manager, primary: true }
+- { id: delivery, name: Delivery Manager }
+- { id: ba, name: Business Analyst }
+- { id: architect, name: Solution Architect }
+- { id: team_lead, name: Team Lead }
+- { id: designer, name: Product Designer }
+- { id: devops, name: DevOps }
+- { id: sre, name: SRE }
+- { id: qa, name: QA Lead }
+- { id: security, name: Security Engineer }
+- { id: data, name: Data Engineer }

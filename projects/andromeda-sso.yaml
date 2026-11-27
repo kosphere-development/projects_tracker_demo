@@ -1,0 +1,30 @@
+name: Andromeda SSO
+description: Single sign-on for internal tools
+stages:
+  - { type: discovery, start: 2026-06-08, end: 2026-06-26 }
+  - { type: dev, start: 2026-06-29, end: 2026-10-16 }
+  - { label: On hold (budget review), start: 2026-10-19, end: 2027-01-15 }
+  - { type: dev, label: Resume, start: 2027-01-18, end: 2027-03-12 }
+  - { type: security, start: 2027-03-15, end: 2027-03-26 }
+  - { type: prod, start: 2027-03-29, end: 2027-04-30 }
+roles:
+  head: marcus
+  pm: amara
+  architect: rahul
+  security: fatima
+envs:
+  dev:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/andromeda-sso-dev" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/3fd876bd-2647-2585-a890-8e37852e82a2", label: Subscription DEV }
+    - { type: github, url: "https://github.com/demo-org/andromeda-sso" }
+    - { type: ci, url: "https://ci.demo.example.com/andromeda-sso", label: Pipelines }
+    - { type: design, url: "https://design.demo.example.com/andromeda-sso", label: Designs }
+  uat:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/andromeda-sso-uat" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/fa46192e-746a-9835-aa72-abadf91d4782", label: Subscription UAT }
+  prod:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/andromeda-sso-prod" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/e1b8fa1f-fe60-1e21-4cec-09fdba85afc3", label: Subscription PROD }
+    - { type: vault, url: "https://vault.demo.example.com/ui/vault/secrets/andromeda-sso" }
+    - { type: docs, url: "https://docs.demo.example.com/andromeda-sso/runbook", label: Runbook }
+    - { type: link, url: "https://status.demo.example.com/andromeda-sso", label: Status page }

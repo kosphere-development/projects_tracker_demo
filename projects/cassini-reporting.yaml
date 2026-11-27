@@ -1,0 +1,29 @@
+name: Cassini Regulatory Reporting
+description: Quarterly reports for the regulator — fixed deadline
+stages:
+  - { type: dev, start: 2026-07-13, end: 2026-10-23 }
+  - { type: acceptance, label: UAT, start: 2026-10-26, end: 2026-12-02 }
+  - { type: prod, label: Deadline release, start: 2026-12-07, end: 2026-12-31 }
+  - { type: maintenance, start: 2027-01-04, end: 2027-12-31 }
+roles:
+  head: olivia
+  pm: sofia
+  ba: lena
+  data: samuel
+  qa: hanna
+envs:
+  dev:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/cassini-reporting-dev" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/26f3d9c2-16d6-840a-14d4-aad2cf2011cc", label: Subscription DEV }
+    - { type: github, url: "https://github.com/demo-org/cassini-reporting" }
+    - { type: ci, url: "https://ci.demo.example.com/cassini-reporting", label: Pipelines }
+    - { type: design, url: "https://design.demo.example.com/cassini-reporting", label: Designs }
+  uat:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/cassini-reporting-uat" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/a3bca366-86da-5293-6ad4-5023e682c6c2", label: Subscription UAT }
+  prod:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/cassini-reporting-prod" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/6502af82-ec71-3ac8-544a-6f09948b2e7c", label: Subscription PROD }
+    - { type: vault, url: "https://vault.demo.example.com/ui/vault/secrets/cassini-reporting" }
+    - { type: docs, url: "https://docs.demo.example.com/cassini-reporting/runbook", label: Runbook }
+    - { type: link, url: "https://status.demo.example.com/cassini-reporting", label: Status page }

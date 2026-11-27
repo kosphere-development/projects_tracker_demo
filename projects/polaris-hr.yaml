@@ -1,0 +1,28 @@
+name: Polaris HR Suite
+description: "Hiring, onboarding and reviews in one place"
+stages:
+  - { type: discovery, start: 2027-01-11, end: 2027-02-19 }
+  - { type: design, start: 2027-02-22, end: 2027-03-26 }
+  - { type: dev, start: 2027-03-29, end: 2027-07-30 }
+  - { type: acceptance, start: 2027-08-02, end: 2027-08-27 }
+  - { type: prod, start: 2027-09-06, end: 2027-10-29 }
+roles:
+  head: olivia
+  pm: amara
+  ba: lena
+envs:
+  dev:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/polaris-hr-dev" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/3fe07bb7-dda7-a1d1-a055-d1b94a9b48a9", label: Subscription DEV }
+    - { type: github, url: "https://github.com/demo-org/polaris-hr" }
+    - { type: ci, url: "https://ci.demo.example.com/polaris-hr", label: Pipelines }
+    - { type: design, url: "https://design.demo.example.com/polaris-hr", label: Designs }
+  uat:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/polaris-hr-uat" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/b01f45c9-8f78-9675-a771-96d6392f5466", label: Subscription UAT }
+  prod:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/polaris-hr-prod" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/8f59705b-10d5-2d00-c30d-9a2be6d9f430", label: Subscription PROD }
+    - { type: vault, url: "https://vault.demo.example.com/ui/vault/secrets/polaris-hr" }
+    - { type: docs, url: "https://docs.demo.example.com/polaris-hr/runbook", label: Runbook }
+    - { type: link, url: "https://status.demo.example.com/polaris-hr", label: Status page }

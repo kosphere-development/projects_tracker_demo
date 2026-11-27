@@ -1,0 +1,29 @@
+name: Kepler Search Revamp
+description: "Faster, typo-tolerant site search"
+stages:
+  - { type: discovery, start: 2026-12-07, end: 2027-01-08 }
+  - { type: design, start: 2027-01-11, end: 2027-01-29 }
+  - { type: dev, start: 2027-02-01, end: 2027-04-09 }
+  - { type: acceptance, start: 2027-04-12, end: 2027-04-23 }
+  - { type: prod, start: 2027-04-26, end: 2027-05-07 }
+roles:
+  pm: daniel
+  architect: ingrid
+  team_lead: tomas
+  designer: noah
+envs:
+  dev:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/kepler-search-dev" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/086feb3c-a24e-d2ef-854e-d8b9ae24281d", label: Subscription DEV }
+    - { type: github, url: "https://github.com/demo-org/kepler-search" }
+    - { type: ci, url: "https://ci.demo.example.com/kepler-search", label: Pipelines }
+    - { type: design, url: "https://design.demo.example.com/kepler-search", label: Designs }
+  uat:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/kepler-search-uat" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/320df0e2-6cc3-21e0-8248-c80e13fc23c2", label: Subscription UAT }
+  prod:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/kepler-search-prod" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/6d57adfa-e300-d9f1-193e-fb1b891541ce", label: Subscription PROD }
+    - { type: vault, url: "https://vault.demo.example.com/ui/vault/secrets/kepler-search" }
+    - { type: docs, url: "https://docs.demo.example.com/kepler-search/runbook", label: Runbook }
+    - { type: link, url: "https://status.demo.example.com/kepler-search", label: Status page }

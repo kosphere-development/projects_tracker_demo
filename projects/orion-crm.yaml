@@ -1,0 +1,32 @@
+name: Orion CRM Migration
+description: Move sales and service to the new CRM
+stages:
+  - { type: discovery, start: 2026-05-04, end: 2026-05-29 }
+  - { type: dev, label: Configuration, start: 2026-06-01, end: 2026-09-25 }
+  - { label: Data migration, start: 2026-09-28, end: 2026-12-04 }
+  - { type: acceptance, label: Dress rehearsal, start: 2026-11-30, end: 2026-12-11 }
+  - { type: prod, label: Cutover, start: 2026-12-12, end: 2026-12-13 }
+  - { type: hypercare, start: 2026-12-14, end: 2027-01-29 }
+roles:
+  head: marcus
+  pm: amara
+  ba: sofia
+  data: nadia
+  team_lead: ingrid
+  qa: hanna
+envs:
+  dev:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/orion-crm-dev" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/5a58206c-e6f5-2b0a-7638-3e4a027f303e", label: Subscription DEV }
+    - { type: github, url: "https://github.com/demo-org/orion-crm" }
+    - { type: ci, url: "https://ci.demo.example.com/orion-crm", label: Pipelines }
+    - { type: design, url: "https://design.demo.example.com/orion-crm", label: Designs }
+  uat:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/orion-crm-uat" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/66ec74f5-5a71-254e-3158-2b4230a85418", label: Subscription UAT }
+  prod:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/orion-crm-prod" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/6193a3b8-e521-60e7-4fbf-f30a6d63c5ab", label: Subscription PROD }
+    - { type: vault, url: "https://vault.demo.example.com/ui/vault/secrets/orion-crm" }
+    - { type: docs, url: "https://docs.demo.example.com/orion-crm/runbook", label: Runbook }
+    - { type: link, url: "https://status.demo.example.com/orion-crm", label: Status page }

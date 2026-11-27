@@ -1,0 +1,32 @@
+name: Sirius Logistics Tracking
+description: Real-time tracking for the delivery fleet
+stages:
+  - { type: discovery, start: 2026-03-02, end: 2026-03-27 }
+  - { type: dev, start: 2026-03-30, end: 2026-09-04 }
+  - { type: acceptance, start: 2026-09-07, end: 2026-10-09 }
+  - { type: pilot, label: "Pilot: Warsaw", start: 2026-10-19, end: 2026-12-11 }
+  - { type: pilot, label: "Pilot: Kyiv", start: 2026-11-16, end: 2027-01-15 }
+  - { type: prod, label: Rollout, start: 2027-01-18, end: 2027-04-30 }
+roles:
+  head: marcus
+  pm: daniel
+  delivery: kenji
+  team_lead: lucas
+  devops: ivan
+  qa: diego
+envs:
+  dev:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/sirius-logistics-dev" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/3d5b9dca-85cf-6e79-fa6f-e8b0d57c064f", label: Subscription DEV }
+    - { type: github, url: "https://github.com/demo-org/sirius-logistics" }
+    - { type: ci, url: "https://ci.demo.example.com/sirius-logistics", label: Pipelines }
+    - { type: design, url: "https://design.demo.example.com/sirius-logistics", label: Designs }
+  uat:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/sirius-logistics-uat" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/3a55d29b-888d-9a66-d740-f96f2fdc669e", label: Subscription UAT }
+  prod:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/sirius-logistics-prod" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/e5526266-2040-88cc-9176-a7dea051bd0a", label: Subscription PROD }
+    - { type: vault, url: "https://vault.demo.example.com/ui/vault/secrets/sirius-logistics" }
+    - { type: docs, url: "https://docs.demo.example.com/sirius-logistics/runbook", label: Runbook }
+    - { type: link, url: "https://status.demo.example.com/sirius-logistics", label: Status page }
