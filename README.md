@@ -92,6 +92,8 @@ A day-by-day list of what to ask whom — and a quick view of how busy each day 
   when they have notes. The big arrows page **one month** at a time; **Today** brings today back into view.
 - **The chosen day** — its notes with the person and project they are about (both are links), a tick for done
   and, with write access, add / edit / delete. The chosen day is part of the address, so a day can be shared as a link.
+- **Several lines and lists** — Shift+Enter starts a new line (Enter saves); lines starting with `- ` or `1. `
+  are shown as a list.
 - On a **person's page** their open notes are listed: what to ask them next time you meet.
 
 ![Notes](docs/img/09-notes.png)
@@ -362,12 +364,18 @@ stages:
   - { text: Ask about access to UAT for the QA team, person: diego, project: nova-mobile }
   - { text: Check the demo date with the client, person: amara }
   - Send the weekly status summary
+2026-12-03:
+  - text: |-
+      Ask Olivia before the steering meeting:
+      - budget for Q1
+      - hiring plan for QA
+    person: olivia
 ```
 
 | Field | Required | Meaning |
 |---|---|---|
 | key `YYYY-MM-DD` | yes | The day; it must be in the file's month. |
-| `text` | yes | The note. A note can also be just text (`- Send the weekly status summary`). |
+| `text` | yes | The note. It can have several lines (`text: |-` as above); lines starting with `- ` or `1. ` show as a list. A one-line note can also be just text (`- Send the weekly status summary`). |
 | `person` | no | A person id: the note shows on their page. |
 | `project` | no | A project id. |
 | `done` | no | `true` once done: shown crossed out, and no longer listed on the person's page. |
