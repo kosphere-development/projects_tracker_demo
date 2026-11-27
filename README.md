@@ -40,6 +40,9 @@ The home page: every project as a row, every stage as a coloured bar on one shar
   rest light, so progress is visible at a glance.
 - **Zoom and move** — Month / Quarter / Year presets, zoom buttons, Ctrl/⌘ + scroll or pinch to zoom,
   drag or scroll sideways to move, arrows to page and **Today** to jump back.
+- **Drag to change dates** (with write access, mouse) — drag a bar to move the stage, drag its left or right edge
+  to change the start or the end. Changed bars get a dashed frame and a bar at the bottom offers **Save** (one
+  commit for all of them) or **Cancel**. The same works on the project and person pages.
 - **Stage colours** come from the stage types (Discovery, Design, Development, Acceptance, Production…).
   A stage can also have its own name — *UAT1*, *Pen test*, *Go-live* — or be a one-off without a type
   (*On hold (budget review)*).
@@ -76,8 +79,10 @@ The portfolio at a glance: four counters and a table.
 
 ## Project page
 
-**Project links** — buttons right under the name: the main **Jira board** first, then backlog, wiki, key tickets…
-(types `jira` and `ticket` get their own icon). *Add links* / *Edit links* edits them.
+**Project links in sections** — buttons grouped into sections you name yourself: *Jira links* (board, backlog,
+key tickets), *Knowledge links* (wiki, runbooks), *Design*… Links without a section go to **Useful links**.
+Types `jira` and `ticket` get their own icon. Each section has its own *Edit links* — rename it, add or remove
+its links, or delete it — and **+ Add links section** starts a new one.
 
 ![Project links](docs/img/23-project-links.png)
 
@@ -349,10 +354,12 @@ jira: "https://jira.demo.example.com"
 name: Atlas Payments Gateway
 description: Card and instant payments for all channels
 links:
-  - { type: jira, url: "https://jira.demo.example.com/jira/software/projects/ATLAS/boards/1", label: Board }
-  - { type: jira, url: "https://jira.demo.example.com/jira/software/projects/ATLAS/backlog", label: Backlog }
-  - { type: docs, url: "https://wiki.demo.example.com/spaces/ATLAS", label: Wiki }
-  - { type: ticket, url: "https://jira.demo.example.com/browse/ATLAS-120", label: "ATLAS-120 Payment provider contract" }
+  - { type: jira, url: "https://jira.demo.example.com/jira/software/projects/ATLAS/boards/1", label: Board, section: Jira links }
+  - { type: jira, url: "https://jira.demo.example.com/jira/software/projects/ATLAS/backlog", label: Backlog, section: Jira links }
+  - { type: ticket, url: "https://jira.demo.example.com/browse/ATLAS-120", label: "ATLAS-120 Payment provider contract", section: Jira links }
+  - { type: docs, url: "https://wiki.demo.example.com/spaces/ATLAS", label: Wiki, section: Knowledge links }
+  - { type: docs, url: "https://wiki.demo.example.com/spaces/ATLAS/runbook", label: Runbook, section: Knowledge links }
+  - { type: monitoring, url: "https://status.demo.example.com/atlas", label: Status page }   # no section: "Useful links"
 stages:
   - { type: discovery, start: 2026-06-01, end: 2026-06-26 }
   - { type: design, start: 2026-06-22, end: 2026-07-24 }
@@ -402,7 +409,7 @@ stages:
 |---|---|---|
 | `name` | yes | Project name. The project's id is the file name (`atlas-payments`). |
 | `description` | no | One line under the name. |
-| `links` | no | Links for the whole project, shown as buttons at the top of its page, in this order (main board first): `type`, `url`, optional `label`, as for `envs`. |
+| `links` | no | Links for the whole project, shown as buttons on its page, in this order: `type`, `url`, optional `label`, as for `envs`, and optional `section` — the name of the group it is shown in (sections appear in the order they first occur; links without one are in *Useful links*). |
 | `stages` | no | List of stages, in any order; they may overlap. |
 | `stages[].start`, `stages[].end` | yes | First and last day of the stage. |
 | `stages[].type` | no | A stage type id: gives the colour and the name. |
