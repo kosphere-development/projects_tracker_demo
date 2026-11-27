@@ -9,7 +9,7 @@ It has **no server and no database**. All data is plain YAML in a GitHub reposit
 commits those files straight from the browser. This repository is the public demo data the live site opens by
 default — everything in it (companies, people, contacts, links, ids) is fictional.
 
-![Timeline](docs/screenshots/01-timeline.png)
+![Timeline](docs/img/01-timeline.png)
 
 ---
 
@@ -21,7 +21,9 @@ default — everything in it (companies, people, contacts, links, ids) is fictio
 - [Notes](#notes)
 - [People](#people)
 - [Search](#search)
-- [Settings and the automatic data check](#settings-and-the-automatic-data-check)
+- [Settings](#settings)
+- [When a data file has a mistake](#when-a-data-file-has-a-mistake)
+- [Automatic fixes: add the data check bot to your repository](#automatic-fixes-add-the-data-check-bot-to-your-repository)
 - [Phones and tablets](#phones-and-tablets)
 - [How the data is stored](#how-the-data-is-stored)
 - [Using your own data](#using-your-own-data)
@@ -46,13 +48,13 @@ The home page: every project as a row, every stage as a coloured bar on one shar
 in progress (with days left) or upcoming, the project description, all of its stages with the current one marked
 *now*, the whole team by role, and every environment link.
 
-![Stage details](docs/screenshots/02-timeline-stage-details.png)
+![Stage details](docs/img/02-timeline-stage-details.png)
 
 **Filters.** *Stage* filters by a stage type or by a stage's own name (*Go-live*, *UAT2*…) and keeps the projects
 where such a stage is under way or still ahead. *Person* keeps the projects someone works on, in any role.
 When nothing matches, the page says so and offers **Clear filters** instead of an empty chart.
 
-![Filter by a named stage](docs/screenshots/03-timeline-filter.png)
+![Filter by a named stage](docs/img/03-timeline-filter.png)
 
 ## Projects
 
@@ -63,9 +65,9 @@ The portfolio at a glance: four counters and a table.
 - The table shows each project's description, leads (people in the roles marked as primary), the current stage
   with its dates, and the next stage.
 
-![Projects](docs/screenshots/04-projects.png)
+![Projects](docs/img/04-projects.png)
 
-![Projects filtered by a counter](docs/screenshots/05-projects-counter-filter.png)
+![Projects filtered by a counter](docs/img/05-projects-counter-filter.png)
 
 ## Project page
 
@@ -78,7 +80,7 @@ With write access, each part has its own **Edit** button — details, stages, pe
 can be created and deleted. Every save is a commit to the data repository; if someone changed the same file on
 GitHub in the meantime, the app says so instead of overwriting it.
 
-![Project page](docs/screenshots/06-project.png)
+![Project page](docs/img/06-project.png)
 
 ## Notes
 
@@ -93,38 +95,103 @@ A day-by-day list of what to ask whom — and a quick view of how busy each day 
 - **Coming up** — the next open notes, to see the week ahead.
 - On a **person's page** their open notes are listed: what to ask them next time you meet.
 
-![Notes](docs/screenshots/09-notes.png)
+![Notes](docs/img/09-notes.png)
 
 ## People
 
 Everyone in the workspace with their roles and number of projects. A person's page shows their contacts, roles,
 the projects they are on (with their role in each), those projects on a timeline, and the open notes about them.
 
-![People](docs/screenshots/07-people.png)
+![People](docs/img/07-people.png)
 
-![Person](docs/screenshots/08-person.png)
+![Person](docs/img/08-person.png)
 
 ## Search
 
 One search box in the header finds **projects**, **people** and **links** (by name, URL, environment or project)
 and opens a project, a person or an environment link straight from the results. Arrow keys and Enter work too.
 
-![Search](docs/screenshots/10-search.png)
+![Search](docs/img/10-search.png)
 
-## Settings and the automatic data check
+## Settings
 
 - **General** — the workspace name.
 - **Stage types** — name and colour of each type used on the timeline.
 - **Roles** — the roles people can have; *primary* roles are shown as project leads.
+- **Automatic data check** — installs the data check bot (see [below](#automatic-fixes-add-the-data-check-bot-to-your-repository)).
 - **Connection** — which repository and branch are open, and whether you can edit.
-- **Automatic data check** — one click adds a GitHub Actions workflow to the data repository. On every change,
-  whoever makes it, it fixes small formatting slips in its own commit, checks ids, dates and links between files,
-  and keeps an issue *Tracker data problems* up to date.
 
-The app itself reads a damaged file as far as it safely can, shows what is wrong and on which line, and offers a
-one-click fix when the repair is safe.
+![Settings](docs/img/11-settings.png)
 
-![Settings](docs/screenshots/11-settings.png)
+## When a data file has a mistake
+
+The files are meant to be edited by hand too, so typos happen. The tracker never just breaks or goes blank:
+it reads each file as far as it safely can and shows a notice at the top of every page, one card per file.
+
+![Data files that need attention](docs/img/14-data-problems.png)
+
+There are three kinds of problems, each with its own colour and way out:
+
+| Kind | What you see | What happens to the data | How to fix it |
+|---|---|---|---|
+| **Formatting slip** (yellow) — a missing `}` or `]`, wrong indentation, a long dash `—` instead of `-`, a stray comma | *“Formatting slips were fixed while reading; nothing is missing.”* and the exact slip, e.g. *line 3: missing closing brace added* | Everything is shown — the file was repaired in memory | **Show the fix** to see the repaired file first, then **Fix and commit** — one commit with the repair. Or let the bot do it. |
+| **Some lines unreadable** (red) | *“Some lines could not be read. The rest is shown…”* and each broken line with its number and text | The good lines are shown; the broken ones are skipped. **Saving this file is paused**, so nothing that was not read can be lost | **Fix in GitHub** opens the file in GitHub's editor; *Line 13* links straight to that line |
+| **Unreadable file** (red) | *“This file could not be read, so its data is hidden. Saving it is paused.”* and the YAML error with its line | The file's data is hidden (here: one project is missing from the list) | **Fix in GitHub**, or **View on GitHub** to look first |
+
+**See what will be changed before committing.** *Show the fix* opens the repaired file right in the notice,
+so you can check it before *Fix and commit* writes it:
+
+![The fix, before committing](docs/img/15-data-problems-preview.png)
+
+After *Fix and commit* the card disappears, the data reloads, and the notice confirms the commit; the other files
+still wait for a person:
+
+![After Fix and commit](docs/img/16-data-problems-fixed.png)
+
+Fixing by hand works the usual git way: edit the file on GitHub (or locally and push), press **Refresh** in the
+tracker's header, and the notice goes away once the file reads cleanly. A tip under the notice points to the data
+check bot when it is not installed yet.
+
+## Automatic fixes: add the data check bot to your repository
+
+The tracker can install a small **GitHub Actions workflow** — the data check bot — into your data repository.
+It then runs on GitHub **on every change to the data on `main`, whoever makes it**: the tracker, someone editing on
+GitHub, a push from a laptop, a merged pull request. It checks `tracker.yaml`, the catalogs, `people.yaml` and the
+project files. It:
+
+1. **fixes formatting slips** by itself, in a separate commit by *tracker-bot*
+   (*“tracker-bot: fix formatting in people.yaml”*);
+2. **checks the data across files** — dates, ids, a role or person that does not exist, a stage type that is not
+   in the catalog — things that are valid YAML but still wrong;
+3. **keeps one issue, “Tracker data problems”,** listing what needs a person, with a link to each line and an
+   edit link. The issue updates on every run and **closes itself** when everything passes.
+
+**Installing it** — Settings → *Automatic data check* → **Enable automatic data check**. It is one commit that adds
+`.github/workflows/data-check.yml` and `.github/tracker-check/`. The token you use for this also needs
+*Workflows: Read and write* (fine-grained) or the `workflow` scope (classic), because it adds a workflow file;
+the bot itself then runs with GitHub's own token, not yours.
+
+![Install the data check](docs/img/17-data-check-install.png)
+
+![Installed](docs/img/18-data-check-installed.png)
+
+The section then shows the installed version, offers **Update** when a newer one is out, links to its runs on
+GitHub, and can **remove** it again (one commit; your data files are not touched).
+
+**What a run reports** — here is the real output for three mistakes: a missing brace in `people.yaml`,
+an unclosed quote in `roles.yaml`, and a project whose PM is typed as `amra` instead of `amara`:
+
+> ### Tracker data check
+>
+> **Formatting fixed automatically** (separate commit):
+> - people.yaml:3 — missing closing brace added
+>
+> **Needs a person (2):**
+> - projects/atlas-payments.yaml:15 — pm: person "amra" is not in people.yaml
+> - roles.yaml:14 — the file can't be read here: Missing closing "quote
+
+The two remaining problems also go into the *Tracker data problems* issue, and each shows as an annotation on
+the run, next to its file and line. Once both are fixed, the next run closes the issue by itself.
 
 ## Phones and tablets
 
@@ -132,9 +199,9 @@ The whole app works on small screens: the menu becomes a drawer, the timeline sc
 notes strip is swiped.
 
 <p>
-  <img src="docs/screenshots/12-mobile-notes.png" alt="Notes on a phone" width="300">
+  <img src="docs/img/12-mobile-notes.png" alt="Notes on a phone" width="300">
   &nbsp;
-  <img src="docs/screenshots/13-mobile-timeline.png" alt="Timeline on a phone" width="300">
+  <img src="docs/img/13-mobile-timeline.png" alt="Timeline on a phone" width="300">
 </p>
 
 ## How the data is stored
