@@ -72,6 +72,17 @@ The portfolio at a glance: four counters and a table.
 
 ## Project page
 
+**Project links** — buttons right under the name: the main **Jira board** first, then backlog, wiki, key tickets…
+(types `jira` and `ticket` get their own icon). *Add links* / *Edit links* edits them.
+
+![Project links](docs/img/23-project-links.png)
+
+**Ticket keys become links.** Set the Jira address once (Settings → Workspace → *Jira address*, e.g.
+`https://company.atlassian.net`); then keys like `ATLAS-131` in notes and project descriptions open that ticket.
+No Jira login or token is involved — they are plain links, opened in your own browser session (SSO included).
+
+![Editing project links](docs/img/24-project-links-edit.png)
+
 Everything about one project on one page: description, its own timeline, all stages with dates, the team by role
 (each name opens a contact card with e-mail and phone to copy), and **environments** — DEV, UAT, PROD and so on —
 each with its links (Grafana, Azure subscriptions, GitHub, CI pipelines, designs, runbooks, status pages…),
@@ -257,11 +268,13 @@ files refer to. Every file below is taken from this demo.
 
 ```yaml
 workspace: KoSphere Demo Portfolio
+jira: "https://jira.demo.example.com"
 ```
 
 | Field | Required | Meaning |
 |---|---|---|
 | `workspace` | yes | Name shown in the header. |
+| `jira` | no | Address of your Jira: ticket keys like `ATLAS-131` in notes and descriptions link to `<jira>/browse/ATLAS-131`. |
 
 ### `stage-types.yaml` — stage types
 
@@ -328,6 +341,11 @@ workspace: KoSphere Demo Portfolio
 # projects/atlas-payments.yaml
 name: Atlas Payments Gateway
 description: Card and instant payments for all channels
+links:
+  - { type: jira, url: "https://jira.demo.example.com/jira/software/projects/ATLAS/boards/1", label: Board }
+  - { type: jira, url: "https://jira.demo.example.com/jira/software/projects/ATLAS/backlog", label: Backlog }
+  - { type: docs, url: "https://wiki.demo.example.com/spaces/ATLAS", label: Wiki }
+  - { type: ticket, url: "https://jira.demo.example.com/browse/ATLAS-120", label: "ATLAS-120 Payment provider contract" }
 stages:
   - { type: discovery, start: 2026-06-01, end: 2026-06-26 }
   - { type: design, start: 2026-06-22, end: 2026-07-24 }
@@ -377,13 +395,14 @@ stages:
 |---|---|---|
 | `name` | yes | Project name. The project's id is the file name (`atlas-payments`). |
 | `description` | no | One line under the name. |
+| `links` | no | Links for the whole project, shown as buttons at the top of its page, in this order (main board first): `type`, `url`, optional `label`, as for `envs`. |
 | `stages` | no | List of stages, in any order; they may overlap. |
 | `stages[].start`, `stages[].end` | yes | First and last day of the stage. |
 | `stages[].type` | no | A stage type id: gives the colour and the name. |
 | `stages[].label` | no | The stage's own name (*UAT2*, *Go-live*); shown instead of the type's name. |
 | `roles` | no | Role id → one person id, or a list of them. |
 | `envs` | no | Environment name (`dev`, `uat`, `prod`, any other) → list of links, shown in this order. |
-| `envs.*[].type` | yes | `grafana` `azure` `github` `ci` `docs` `design` `vault` `link` get their own icon; any other word works too. |
+| `envs.*[].type` | yes | `grafana` `azure` `github` `ci` `docs` `design` `vault` `jira` `ticket` `link` get their own icon; any other word works too. |
 | `envs.*[].url` | yes | The address (`http`/`https`); keep it in quotes. |
 | `envs.*[].label` | no | Text shown instead of the address. |
 

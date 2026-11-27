@@ -26,8 +26,8 @@
 2026-11-25:
   - { text: Does the HR suite need SSO from day one?, person: rahul, project: polaris-hr, done: true }
 2026-11-27:
-  - { text: Ask about access to UAT for the QA team, person: diego, project: nova-mobile }
-  - { text: Who approves the production deploy window?, person: marcus, project: atlas-payments }
+  - { text: "Ask about access to UAT for the QA team (NOVA-88)", person: diego, project: nova-mobile }
+  - { text: "Who approves the production deploy window? See ATLAS-131", person: marcus, project: atlas-payments }
   - { text: Confirm the pen-test scope, person: fatima, project: andromeda-sso, done: true }
   - { text: Request sample IoT telemetry files, person: tomas, project: zephyr-iot }
   - { text: Check the demo date with the client, person: amara }

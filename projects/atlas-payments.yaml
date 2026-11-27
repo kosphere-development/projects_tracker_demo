@@ -1,5 +1,10 @@
 name: Atlas Payments Gateway
 description: Card and instant payments for all channels
+links:
+  - { type: jira, url: "https://jira.demo.example.com/jira/software/projects/ATLAS/boards/1", label: Board }
+  - { type: jira, url: "https://jira.demo.example.com/jira/software/projects/ATLAS/backlog", label: Backlog }
+  - { type: docs, url: "https://wiki.demo.example.com/spaces/ATLAS", label: Wiki }
+  - { type: ticket, url: "https://jira.demo.example.com/browse/ATLAS-120", label: "ATLAS-120 Payment provider contract" }
 stages:
   - { type: discovery, start: 2026-06-01, end: 2026-06-26 }
   - { type: design, start: 2026-06-22, end: 2026-07-24 }

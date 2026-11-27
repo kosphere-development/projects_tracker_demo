@@ -1,5 +1,9 @@
 name: Helios Data Platform
 description: Central lakehouse and reporting layer
+links:
+  - { type: jira, url: "https://jira.demo.example.com/jira/software/projects/HELIOS/boards/1", label: Board }
+  - { type: jira, url: "https://jira.demo.example.com/jira/software/projects/HELIOS/backlog", label: Backlog }
+  - { type: docs, url: "https://wiki.demo.example.com/spaces/HELIOS", label: Wiki }
 stages:
   - { type: discovery, start: 2026-04-06, end: 2026-05-08 }
   - { type: dev, label: Ingestion, start: 2026-05-11, end: 2026-08-28 }
