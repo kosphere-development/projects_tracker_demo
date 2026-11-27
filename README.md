@@ -405,6 +405,6 @@ Without a token the site is read-only, as in this demo.
   a fixed-deadline release, one finished (Comet Analytics), one being retired (Legacy Billing Sunset)
   and one starting next year (Polaris HR);
 - **24 people** in 12 roles, with (fictional) contacts;
-- **43 notes** from October to December 2026.
+- **44 notes** from October to December 2026, one of them with a list.
 
 If you like the tracker, a ⭐ on this repository is appreciated.

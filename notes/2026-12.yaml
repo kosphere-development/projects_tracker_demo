@@ -5,6 +5,12 @@
   - { text: Who owns the ERP cut-over checklist?, person: lucas, project: titan-erp }
   - { text: Confirm UAT2 start date, person: yuki, project: vega-portal }
   - { text: Ask for the customer portal brand assets, person: mei, project: vega-portal }
+2026-12-03:
+  - text: |-
+      Ask Olivia before the steering meeting:
+      - budget for Q1
+      - hiring plan for QA
+    person: olivia
 2026-12-04:
   - { text: Check certificate expiry dates, person: chloe }
   - { text: Prepare questions for the quarterly review, person: olivia }
