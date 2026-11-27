@@ -140,45 +140,178 @@ notes strip is swiped.
 ## How the data is stored
 
 ```
-tracker.yaml          # workspace settings (name)
-stage-types.yaml      # catalog of stage types: id, name, colour
-roles.yaml            # catalog of roles: id, name, primary
-people.yaml           # people: id, name, roles, email, phone
-projects/<id>.yaml    # one file per project: description, stages, roles, environments
-notes/<YYYY-MM>.yaml  # Notes: one file per month, notes grouped by day
+tracker.yaml          # workspace settings
+stage-types.yaml      # catalog of stage types
+roles.yaml            # catalog of roles
+people.yaml           # people
+projects/<id>.yaml    # one file per project; <id> is the file name
+notes/<YYYY-MM>.yaml  # Notes: one file per month
 ```
 
+Dates are `YYYY-MM-DD` and inclusive. Ids are short words (`acceptance`, `olivia`, `atlas-payments`) that other
+files refer to. Every file below is taken from this demo.
+
+### `tracker.yaml` — workspace
+
 ```yaml
-# projects/atlas-payments.yaml (shortened)
+workspace: KoSphere Demo Portfolio
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| `workspace` | yes | Name shown in the header. |
+
+### `stage-types.yaml` — stage types
+
+```yaml
+- { id: discovery,   name: Discovery,       color: purple }
+- { id: design,      name: Design,          color: pink }
+- { id: dev,         name: Development,     color: blue }
+- { id: integration, name: Integration,     color: cyan }
+- { id: acceptance,  name: Acceptance,      color: orange }
+- { id: security,    name: Security review, color: red }
+- { id: pilot,       name: Pilot,           color: teal }
+- { id: prod,        name: Production,      color: green }
+- { id: hypercare,   name: Hypercare,       color: emerald }
+- { id: maintenance, name: Maintenance,     color: slate }
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| `id` | yes | Used by stages in project files (`type: acceptance`). |
+| `name` | recommended | Shown on the timeline and in filters (the id is shown when it is missing). |
+| `color` | recommended | Without it the stages are grey. One of: `red` `rose` `pink` `fuchsia` `purple` `indigo` `blue` `sky` `cyan` `teal` `emerald` `green` `lime` `yellow` `orange` `tangerine` `brown` `slate` `gray`. |
+
+### `roles.yaml` — roles
+
+```yaml
+- { id: head,      name: Head of Project, primary: true }
+- { id: pm,        name: Project Manager, primary: true }
+- { id: delivery,  name: Delivery Manager }
+- { id: ba,        name: Business Analyst }
+- { id: architect, name: Solution Architect }
+- { id: team_lead, name: Team Lead }
+- { id: designer,  name: Product Designer }
+- { id: devops,    name: DevOps }
+- { id: sre,       name: SRE }
+- { id: qa,        name: QA Lead }
+- { id: security,  name: Security Engineer }
+- { id: data,      name: Data Engineer }
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| `id` | yes | Used in `people.yaml` and in each project's `roles`. |
+| `name` | yes | Shown next to people. |
+| `primary` | no | `true`: people in this role are the project's **leads** on the Projects page. |
+
+### `people.yaml` — people
+
+```yaml
+- { id: olivia, name: Olivia Bennett,   roles: [ head ],           email: "olivia@demo.example.com", phone: "+1 555 0100" }
+- { id: marcus, name: Marcus Lindqvist, roles: [ head, delivery ], email: "marcus@demo.example.com", phone: "+1 555 0101" }
+- { id: amara,  name: Amara Okafor,     roles: [ pm ],             email: "amara@demo.example.com",  phone: "+1 555 0102" }
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| `id` | yes | Used in projects' `roles` and in notes' `person`. |
+| `name` | yes | Full name. |
+| `roles` | no | Role ids from `roles.yaml` — what the person usually does. |
+| `email`, `phone` | no | Shown on the contact card, with a copy button. Keep them in quotes. |
+
+### `projects/<id>.yaml` — a project
+
+```yaml
+# projects/atlas-payments.yaml
 name: Atlas Payments Gateway
 description: Card and instant payments for all channels
 stages:
+  - { type: discovery, start: 2026-06-01, end: 2026-06-26 }
+  - { type: design, start: 2026-06-22, end: 2026-07-24 }
+  - { type: dev, start: 2026-07-27, end: 2026-10-16 }
+  - { type: integration, start: 2026-10-12, end: 2026-10-30 }
+  - { type: acceptance, label: UAT1, start: 2026-11-02, end: 2026-11-20 }
   - { type: acceptance, label: UAT2, start: 2026-11-23, end: 2026-12-11 }
   - { type: security, label: Pen test, start: 2026-12-07, end: 2026-12-18 }
   - { type: prod, label: Go-live, start: 2026-12-21, end: 2027-02-26 }
+  - { type: hypercare, start: 2027-03-01, end: 2027-03-26 }
 roles:
   head: olivia
   pm: amara
+  ba: lena
+  architect: rahul
+  team_lead: tomas
+  devops: ivan
   qa: [ hanna, diego ]
+  security: fatima
 envs:
   dev:
     - { type: grafana, url: "https://grafana.demo.example.com/d/atlas-payments-dev" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/c2441295-…", label: Subscription DEV }
     - { type: github, url: "https://github.com/demo-org/atlas-payments" }
+    - { type: ci, url: "https://ci.demo.example.com/atlas-payments", label: Pipelines }
+    - { type: design, url: "https://design.demo.example.com/atlas-payments", label: Designs }
+  uat:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/atlas-payments-uat" }
+    - { type: azure, url: "https://portal.azure.com/#@demo.example.com/resource/subscriptions/96b4b1c2-…", label: Subscription UAT }
+  prod:
+    - { type: grafana, url: "https://grafana.demo.example.com/d/atlas-payments-prod" }
+    - { type: vault, url: "https://vault.demo.example.com/ui/vault/secrets/atlas-payments" }
+    - { type: docs, url: "https://docs.demo.example.com/atlas-payments/runbook", label: Runbook }
+    - { type: link, url: "https://status.demo.example.com/atlas-payments", label: Status page }
 ```
 
+A one-off stage needs no type — it is drawn in grey:
+
 ```yaml
-# notes/2026-11.yaml (shortened)
+# projects/andromeda-sso.yaml (part)
+stages:
+  - { label: On hold (budget review), start: 2026-10-19, end: 2027-01-15 }
+  - { type: dev, label: Resume, start: 2027-01-18, end: 2027-03-12 }
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| `name` | yes | Project name. The project's id is the file name (`atlas-payments`). |
+| `description` | no | One line under the name. |
+| `stages` | no | List of stages, in any order; they may overlap. |
+| `stages[].start`, `stages[].end` | yes | First and last day of the stage. |
+| `stages[].type` | no | A stage type id: gives the colour and the name. |
+| `stages[].label` | no | The stage's own name (*UAT2*, *Go-live*); shown instead of the type's name. |
+| `roles` | no | Role id → one person id, or a list of them. |
+| `envs` | no | Environment name (`dev`, `uat`, `prod`, any other) → list of links, shown in this order. |
+| `envs.*[].type` | yes | `grafana` `azure` `github` `ci` `docs` `design` `vault` `link` get their own icon; any other word works too. |
+| `envs.*[].url` | yes | The address (`http`/`https`); keep it in quotes. |
+| `envs.*[].label` | no | Text shown instead of the address. |
+
+### `notes/<YYYY-MM>.yaml` — notes of one month
+
+```yaml
+# notes/2026-11.yaml (part)
+2026-11-24:
+  - { text: Which search ranking metrics matter most?, person: lena, project: kepler-search, done: true }
+  - { text: Ask about the data retention policy, person: peter, project: helios-data }
 2026-11-27:
   - { text: Ask about access to UAT for the QA team, person: diego, project: nova-mobile }
-  - { text: Confirm the pen-test scope, person: fatima, project: andromeda-sso, done: true }
+  - { text: Check the demo date with the client, person: amara }
   - Send the weekly status summary
 ```
 
-Dates are `YYYY-MM-DD`, inclusive. Because it is all git:
+| Field | Required | Meaning |
+|---|---|---|
+| key `YYYY-MM-DD` | yes | The day; it must be in the file's month. |
+| `text` | yes | The note. A note can also be just text (`- Send the weekly status summary`). |
+| `person` | no | A person id: the note shows on their page. |
+| `project` | no | A project id. |
+| `done` | no | `true` once done: shown crossed out, not in *Coming up*. |
+
+Because it is all git:
 
 - **history comes free** — every edit in the app is a commit with a clear message, and any change can be reverted;
 - the files can also be edited on GitHub or in any editor, and reviewed in pull requests;
-- access is exactly the repository's access: a private repository stays private.
+- access is exactly the repository's access: a private repository stays private;
+- with the automatic data check installed, a slip made by hand is fixed or reported automatically.
 
 ## Using your own data
 
