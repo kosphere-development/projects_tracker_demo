@@ -78,7 +78,7 @@ The portfolio at a glance: four counters and a table.
 ![Project links](docs/img/23-project-links.png)
 
 **Ticket keys become links.** Set the Jira address once (Settings → Workspace → *Jira address*, e.g.
-`https://company.atlassian.net`); then keys like `ATLAS-131` in notes and project descriptions open that ticket.
+`https://company.atlassian.net`); then keys like `ATLAS-131` in notes open that ticket.
 No Jira login or token is involved — they are plain links, opened in your own browser session (SSO included).
 
 ![Editing project links](docs/img/24-project-links-edit.png)
@@ -274,7 +274,7 @@ jira: "https://jira.demo.example.com"
 | Field | Required | Meaning |
 |---|---|---|
 | `workspace` | yes | Name shown in the header. |
-| `jira` | no | Address of your Jira: ticket keys like `ATLAS-131` in notes and descriptions link to `<jira>/browse/ATLAS-131`. |
+| `jira` | no | Address of your Jira: ticket keys like `ATLAS-131` in notes link to `<jira>/browse/ATLAS-131`. |
 
 ### `stage-types.yaml` — stage types
 
