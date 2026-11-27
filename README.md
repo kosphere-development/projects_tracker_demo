@@ -92,7 +92,6 @@ A day-by-day list of what to ask whom — and a quick view of how busy each day 
   when they have notes. The big arrows page **one month** at a time; **Today** brings today back into view.
 - **The chosen day** — its notes with the person and project they are about (both are links), a tick for done
   and, with write access, add / edit / delete. The chosen day is part of the address, so a day can be shared as a link.
-- **Coming up** — the next open notes, to see the week ahead.
 - On a **person's page** their open notes are listed: what to ask them next time you meet.
 
 ![Notes](docs/img/09-notes.png)
@@ -371,7 +370,7 @@ stages:
 | `text` | yes | The note. A note can also be just text (`- Send the weekly status summary`). |
 | `person` | no | A person id: the note shows on their page. |
 | `project` | no | A project id. |
-| `done` | no | `true` once done: shown crossed out, not in *Coming up*. |
+| `done` | no | `true` once done: shown crossed out, and no longer listed on the person's page. |
 
 Because it is all git:
 
