@@ -82,7 +82,13 @@ in **hours** — what happens when, in which order, and who does it.
   the one it waits for has ended. *Fit* shows the whole plan; zoom, scroll and drag work as on the main timeline.
 - **Click a block** to open its card: time and duration, the people responsible (contact card on a click),
   what it waits for and what comes next, the comment, and its **status** — change it right there (one commit).
-  *Edit* changes everything else; *+ Then* adds the next step, already linked.
+  *Edit* changes everything else; *+ Then* adds the next step after it and *+ Before* a step it waits for,
+  both already linked.
+- **The time line** — while a plan runs, a red line marks the time **by itself**, moves on and stays in view;
+  above the chart, *Running* lists what is under way (with the minutes left) and *Next* what starts next.
+  The part of each block already behind the line is drawn stronger.
+- **Test run** — starts a violet test line at the start of the plan, at ×1, ×10, ×60 or ×300 speed, with
+  *Pause* and *Stop*: a quick way to walk through the night before it happens. Nothing is saved.
 - **Drag blocks** (with write access, mouse) to move them by 5-minute steps, or drag an edge to change the
   start or the end; **Save** writes all changes in one commit.
 - **Statuses** — *Planned, In progress, Blocked, Dependency, Done* by default; their names, order and colours
