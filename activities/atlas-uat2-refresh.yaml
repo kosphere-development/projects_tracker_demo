@@ -6,4 +6,4 @@ activities:
   - { id: restore, name: Restore into UAT, start: "2026-11-21 11:00", end: "2026-11-21 12:30", owner: ivan, status: done, after: [ snapshot ] }
   - { id: config, name: Reapply UAT config, start: "2026-11-21 11:00", end: "2026-11-21 11:45", owner: chloe, status: done, after: [ snapshot ] }
   - { id: check, name: Sanity check, start: "2026-11-21 12:30", end: "2026-11-21 13:30", owner: yuki, status: done, after: [ restore, config ] }
-  - { id: "11111", name: "11111", start: "2026-11-21 13:30", end: "2026-11-21 14:00", status: planned, after: [ snapshot ] }
+  - { id: "11111", name: "11111", start: "2026-11-21 11:50", end: "2026-11-21 12:20", status: planned, after: [ snapshot ] }
