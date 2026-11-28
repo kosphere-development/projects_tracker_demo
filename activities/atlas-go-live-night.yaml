@@ -1,0 +1,14 @@
+name: Atlas go-live night
+project: atlas-payments
+description: "Night of 20 → 21 Dec: switch card and instant payments to the new gateway. Go / no-go call at 02:30."
+activities:
+  - { id: freeze, name: Change freeze and comms, start: "2026-12-20 21:00", end: "2026-12-20 21:30", owner: amara, status: planned }
+  - { id: backup, name: Database backup, start: "2026-12-20 21:30", end: "2026-12-20 22:30", owner: ivan, status: planned, after: [ freeze ] }
+  - { id: traffic-off, name: Drain payment traffic, start: "2026-12-20 21:30", end: "2026-12-20 22:00", owner: chloe, status: planned, after: [ freeze ] }
+  - { id: deploy, name: Deploy gateway 2.0, start: "2026-12-20 22:30", end: "2026-12-20 23:45", owner: [ ivan, tomas ], status: planned, after: [ backup, traffic-off ] }
+  - { id: migrate, name: Migrate merchant settings, start: "2026-12-20 22:30", end: "2026-12-21 00:15", owner: nadia, status: dependency, after: [ backup ], comment: "Waits for the vendor's export file (ATLAS-131)" }
+  - { id: smoke, name: Smoke tests, start: "2026-12-21 00:15", end: "2026-12-21 01:15", owner: [ hanna, diego ], status: planned, after: [ deploy, migrate ] }
+  - { id: pen-retest, name: Security re-check, start: "2026-12-21 00:15", end: "2026-12-21 01:00", owner: fatima, status: blocked, after: [ deploy ], comment: VPN access for the night not approved yet }
+  - { id: traffic-on, name: Open traffic 10% → 100%, start: "2026-12-21 01:15", end: "2026-12-21 02:30", owner: chloe, status: planned, after: [ smoke ] }
+  - { id: go-no-go, name: Go / no-go call, start: "2026-12-21 02:30", end: "2026-12-21 03:00", owner: [ olivia, amara ], status: planned, after: [ traffic-on, pen-retest ] }
+  - { id: monitor, name: Watch dashboards, start: "2026-12-21 03:00", end: "2026-12-21 06:00", owner: arjun, status: planned, after: [ go-no-go ] }

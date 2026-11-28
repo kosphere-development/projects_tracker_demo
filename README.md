@@ -16,6 +16,7 @@ default — everything in it (companies, people, contacts, links, ids) is fictio
 ## Contents
 
 - [Timeline](#timeline)
+- [Activities](#activities)
 - [Projects](#projects)
 - [Project page](#project-page)
 - [Notes](#notes)
@@ -47,6 +48,8 @@ The home page: every project as a row, every stage as a coloured bar on one shar
   A stage can also have its own name — *UAT1*, *Pen test*, *Go-live* — or be a one-off without a type
   (*On hold (budget review)*).
 - **Next 14 days** — under the chart, the stages that start or end in the next two weeks, grouped by day.
+- **Activity plans** — a small marker under a project's stages (*Atlas go-live night*) opens that plan;
+  see [Activities](#activities).
 
 **Stage details.** Click any bar (or an item in *Next 14 days*) to open its card: dates, length, whether it is done,
 in progress (with days left) or upcoming, the stage's comment, the project description, all of its stages with the current one marked
@@ -63,6 +66,32 @@ where such a stage is under way or still ahead. *Person* keeps the projects some
 When nothing matches, the page says so and offers **Clear filters** instead of an empty chart.
 
 ![Filter by a named stage](docs/img/03-timeline-filter.png)
+
+## Activities
+
+Plans of timed work: a release night, a migration weekend, a cutover. Each plan has its own timeline
+in **hours** — what happens when, in which order, and who does it.
+
+![Activities](docs/img/25-activities.png)
+
+- **The list** — plans still ahead (or running) first, then past ones; each with its time, project, number of
+  activities and a bar coloured by status.
+- **The plan's timeline** — no project column: every activity is a block with its name, time and who is
+  responsible. Work that runs **in parallel** goes on separate lanes; a step that waits for another stays on
+  its lane where it can, and an **arrow** leads to it. An arrow turns red and dashed when a step starts before
+  the one it waits for has ended. *Fit* shows the whole plan; zoom, scroll and drag work as on the main timeline.
+- **Click a block** to open its card: time and duration, the people responsible (contact card on a click),
+  what it waits for and what comes next, the comment, and its **status** — change it right there (one commit).
+  *Edit* changes everything else; *+ Then* adds the next step, already linked.
+- **Drag blocks** (with write access, mouse) to move them by 5-minute steps, or drag an edge to change the
+  start or the end; **Save** writes all changes in one commit.
+- **Statuses** — *Planned, In progress, Blocked, Dependency, Done* by default; their names, order and colours
+  are set in Settings → *Activity statuses*.
+- On a **project page**, the *Activities* block lists the project's plans and starts a new one.
+
+![A plan: release night](docs/img/26-activity-plan.png)
+
+![Editing an activity](docs/img/27-activity-edit.png)
 
 ## Projects
 
@@ -88,6 +117,7 @@ Everything about one project on one page, top to bottom:
   project — and to edit it.
 - **Environments** — DEV, UAT, PROD and so on, each with its links (Grafana, Azure subscriptions, GitHub,
   CI pipelines, designs, runbooks, status pages…), shown with a fitting icon.
+- **Activities** — the project's [activity plans](#activities) (release nights, cutovers), and *+ New plan*.
 - **Project links in sections** — see below.
 
 ![Project page](docs/img/06-project.png)
@@ -180,6 +210,7 @@ and opens a project, a person or an environment link straight from the results. 
 - **Workspace** — the workspace name and the optional **Jira address** (ticket keys in notes then link to Jira).
 - **Stage types** — name and colour of each type used on the timeline.
 - **Roles** — the roles people can have; *primary* roles are shown as project leads.
+- **Activity statuses** — the statuses of activities, in order, with their colours.
 - **Automatic data check** — installs the data check bot (see [below](#automatic-fixes-add-the-data-check-bot-to-your-repository)).
 - **Connection** — which repository and branch are open, and whether you can edit.
 - **Notes repository** — where your own notes are kept (see [Private notes](#private-notes-a-repository-of-your-own)).
@@ -225,7 +256,8 @@ project files. It:
 1. **fixes formatting slips** by itself, in a separate commit by *tracker-bot*
    (*“tracker-bot: fix formatting in people.yaml”*);
 2. **checks the data across files** — dates, ids, a role or person that does not exist, a stage type that is not
-   in the catalog — things that are valid YAML but still wrong;
+   in the catalog, in activity plans times, statuses and `after` links (no loops) — things that are valid YAML
+   but still wrong;
 3. **keeps one issue, “Tracker data problems”,** listing what needs a person, with a link to each line and an
    edit link. The issue updates on every run and **closes itself** when everything passes.
 
@@ -275,6 +307,8 @@ stage-types.yaml      # catalog of stage types
 roles.yaml            # catalog of roles
 people.yaml           # people
 projects/<id>.yaml    # one file per project; <id> is the file name
+activities/<id>.yaml  # one file per activity plan (a release night…)
+activity-statuses.yaml # statuses of activities (optional: defaults are used without it)
 notes/<YYYY-MM>.yaml  # Notes: one file per month
 ```
 
@@ -427,6 +461,46 @@ stages:
 | `envs.*[].url` | yes | The address (`http`/`https`); keep it in quotes. |
 | `envs.*[].label` | no | Text shown instead of the address. |
 
+### `activities/<id>.yaml` — an activity plan
+
+```yaml
+# activities/atlas-go-live-night.yaml (part)
+name: Atlas go-live night
+project: atlas-payments
+description: "Night of 20 → 21 Dec: switch card and instant payments to the new gateway. Go / no-go call at 02:30."
+activities:
+  - { id: freeze, name: Change freeze and comms, start: "2026-12-20 21:00", end: "2026-12-20 21:30", owner: amara, status: planned }
+  - { id: backup, name: Database backup, start: "2026-12-20 21:30", end: "2026-12-20 22:30", owner: ivan, status: planned, after: [ freeze ] }
+  - { id: traffic-off, name: Drain payment traffic, start: "2026-12-20 21:30", end: "2026-12-20 22:00", owner: chloe, status: planned, after: [ freeze ] }
+  - { id: deploy, name: Deploy gateway 2.0, start: "2026-12-20 22:30", end: "2026-12-20 23:45", owner: [ ivan, tomas ], status: planned, after: [ backup, traffic-off ] }
+  - { id: pen-retest, name: Security re-check, start: "2026-12-21 00:15", end: "2026-12-21 01:00", owner: fatima, status: blocked, after: [ deploy ], comment: VPN access for the night not approved yet }
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| `name` | yes | The plan's name. Its id is the file name. |
+| `project` | no | A project id: the plan shows on that project's page and timeline. |
+| `description` | no | A line or two about the plan. |
+| `activities[].id` | yes | Short id, unique in the plan; `after` refers to it. |
+| `activities[].name` | yes | What is done. |
+| `activities[].start`, `end` | yes | `"YYYY-MM-DD HH:MM"`, in quotes; local time as written (no time zones). |
+| `activities[].owner` | no | Who is responsible: a person id, or a list of them. |
+| `activities[].status` | no | A status id from `activity-statuses.yaml` (or the defaults). |
+| `activities[].after` | no | Ids of activities that must finish first; drawn as arrows. |
+| `activities[].comment` | no | Free text, shown in the activity's card. |
+
+### `activity-statuses.yaml` — statuses of activities (optional)
+
+```yaml
+- { id: planned,     name: Planned,     color: slate }
+- { id: in_progress, name: In progress, color: blue }
+- { id: blocked,     name: Blocked,     color: red }
+- { id: dependency,  name: Dependency,  color: orange }
+- { id: done,        name: Done,        color: green }
+```
+
+Without this file these five are used. Saving *Activity statuses* in Settings creates it.
+
 ### `notes/<YYYY-MM>.yaml` — notes of one month
 
 ```yaml
@@ -480,6 +554,8 @@ Without a token the site is read-only, as in this demo.
   a data migration with a weekend cutover, launched with hypercare, a year-end freeze, a project on hold,
   a fixed-deadline release, one finished (Comet Analytics), one being retired (Legacy Billing Sunset)
   and one starting next year (Polaris HR);
+- **3 activity plans**: the Atlas go-live night (parallel steps, a blocked security re-check, a step waiting
+  for a vendor), the Orion CRM cutover weekend, and a finished UAT environment refresh;
 - **24 people** in 12 roles, with (fictional) contacts;
 - **44 notes** from October to December 2026, one of them with a list.
 

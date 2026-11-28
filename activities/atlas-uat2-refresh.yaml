@@ -1,0 +1,8 @@
+name: Atlas UAT2 environment refresh
+project: atlas-payments
+description: Fresh copy of anonymised data into UAT before the second test round.
+activities:
+  - { id: snapshot, name: Anonymised snapshot, start: "2026-11-21 09:00", end: "2026-11-21 11:00", owner: nadia, status: done }
+  - { id: restore, name: Restore into UAT, start: "2026-11-21 11:00", end: "2026-11-21 12:30", owner: ivan, status: done, after: [ snapshot ] }
+  - { id: config, name: Reapply UAT config, start: "2026-11-21 11:00", end: "2026-11-21 11:45", owner: chloe, status: done, after: [ snapshot ] }
+  - { id: check, name: Sanity check, start: "2026-11-21 12:30", end: "2026-11-21 13:30", owner: yuki, status: done, after: [ restore, config ] }

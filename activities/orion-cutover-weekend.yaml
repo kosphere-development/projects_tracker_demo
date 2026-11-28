@@ -1,0 +1,11 @@
+name: Orion CRM cutover weekend
+project: orion-crm
+description: The old CRM goes read-only on Saturday evening; the new one opens to sales on Sunday at 14:00.
+activities:
+  - { id: read-only, name: Old CRM read-only, start: "2026-12-12 18:00", end: "2026-12-12 18:30", owner: ingrid, status: planned }
+  - { id: export, name: Final data export, start: "2026-12-12 18:30", end: "2026-12-12 21:00", owner: nadia, status: planned, after: [ read-only ] }
+  - { id: load, name: Load into new CRM, start: "2026-12-12 21:00", end: "2026-12-13 03:00", owner: [ nadia, samuel ], status: planned, after: [ export ] }
+  - { id: integrations, name: Switch integrations, start: "2026-12-12 21:00", end: "2026-12-12 23:30", owner: ivan, status: planned, after: [ export ] }
+  - { id: reconcile, name: Reconcile record counts, start: "2026-12-13 03:00", end: "2026-12-13 06:00", owner: sofia, status: planned, after: [ load ] }
+  - { id: uat, name: Business check by key users, start: "2026-12-13 09:00", end: "2026-12-13 12:00", owner: [ sofia, yuki ], status: planned, after: [ reconcile, integrations ] }
+  - { id: open, name: Open to sales, start: "2026-12-13 13:30", end: "2026-12-13 14:00", owner: amara, status: planned, after: [ uat ] }
