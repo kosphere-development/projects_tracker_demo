@@ -12,9 +12,11 @@
       - hiring plan for QA
     person: olivia
 2026-12-04:
+  - { text: Are refunds in scope for the UAT2 sign-off?, person: yuki, project: atlas-payments }
   - { text: Check certificate expiry dates, person: chloe }
   - { text: Prepare questions for the quarterly review, person: olivia }
 2026-12-08:
+  - { text: "Pen test: which findings must be fixed before go-live?", person: fatima, project: atlas-payments }
   - { text: Ask about the freeze period before holidays, person: marcus }
   - { text: Agree on on-call rotation for December, person: arjun }
   - { text: Get the go-live checklist sign-off, person: daniel, project: orion-crm }
@@ -22,6 +24,7 @@
 2026-12-10:
   - { text: Demo of the analytics dashboards, project: comet-analytics }
 2026-12-15:
+  - { text: Confirm the go / no-go call participants for 21 Dec, person: amara, project: atlas-payments }
   - { text: Ask about access to the production logs, person: ivan, project: helios-data }
   - { text: Collect holiday availability from the team, person: kenji }
 2026-12-18:

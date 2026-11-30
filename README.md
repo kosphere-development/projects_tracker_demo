@@ -125,6 +125,8 @@ Everything about one project on one page, top to bottom:
   CI pipelines, designs, runbooks, status pages…), shown with a fitting icon.
 - **Activities** — the project's [activity plans](#activities) (release nights, cutovers), and *+ New plan*.
 - **Project links in sections** — see below.
+- **Questions about this project** — at the bottom: the open notes about the project from Notes, by day, with
+  the person each is for (*Show done* for the rest); *Open in Notes* opens them there, filtered.
 
 ![Project page](docs/img/06-project.png)
 
@@ -141,6 +143,8 @@ its links, or delete it — and **+ Add links section** starts a new one.
 
 ![Editing project links](docs/img/24-project-links-edit.png)
 
+![Questions about this project](docs/img/30-project-notes.png)
+
 **Ticket keys become links.** Set the Jira address once (Settings → Workspace → *Jira address*, e.g.
 `https://company.atlassian.net`); then keys like `ATLAS-131` in notes open that ticket.
 No Jira login or token is involved — they are plain links, opened in your own browser session (SSO included).
@@ -153,6 +157,11 @@ A day-by-day list of what to ask whom — and a quick view of how busy each day 
   are notes further away). Working days are coloured by how many notes they have:
   none → **green** (1) → **yellow** (2) → **orange** (3–4) → **red** (5+). **Weekends are grey**, with a small dot
   when they have notes. The big arrows page **one month** at a time; **Today** brings today back into view.
+- **Bigger days** — the zoom buttons next to *Today* make the days bigger: first with the number of notes,
+  then wide enough to show the first notes of each day right in the strip. The size is remembered in this browser.
+- **Filter by person or project** — pick a person, a project or both: the strip counts only their notes and
+  *All notes* lists every one of them, from every day (done ones behind *Show done*). A day from the list opens
+  below; a new note there is already about that person or project. The filter is part of the address.
 - **The chosen day** — its notes with the person and project they are about (both are links), a tick for done
   and, with write access, add / edit / delete. The chosen day is part of the address, so a day can be shared as a link.
 - **Ticket keys** like `ATLAS-131` link to Jira when the workspace has a Jira address.
@@ -161,6 +170,10 @@ A day-by-day list of what to ask whom — and a quick view of how busy each day 
 - On a **person's page** their open notes are listed: what to ask them next time you meet.
 
 ![Notes](docs/img/09-notes.png)
+
+![Bigger days, with their notes](docs/img/28-notes-zoom.png)
+
+![All notes about one project](docs/img/29-notes-filter.png)
 
 ## Private notes: a repository of your own
 
@@ -564,6 +577,6 @@ Without a token the site is read-only, as in this demo.
 - **3 activity plans**: the Atlas go-live night (parallel steps, a blocked security re-check, a step waiting
   for a vendor), the Orion CRM cutover weekend, and a finished UAT environment refresh;
 - **24 people** in 12 roles, with (fictional) contacts;
-- **44 notes** from October to December 2026, one of them with a list.
+- **47 notes** from October to December 2026, one of them with a list.
 
 If you like the tracker, a ⭐ on this repository is appreciated.
