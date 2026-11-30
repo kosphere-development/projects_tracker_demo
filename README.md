@@ -165,6 +165,8 @@ A day-by-day list of what to ask whom — and a quick view of how busy each day 
 - **The chosen day** — its notes with the person and project they are about (both are links), a tick for done
   and, with write access, add / edit / delete. The chosen day is part of the address, so a day can be shared as a link.
 - **Ticket keys** like `ATLAS-131` link to Jira when the workspace has a Jira address.
+- **Move a note to another day** — drag it onto a day in the strip, or use its calendar button: *Tomorrow*,
+  *Next week* or any date. One commit (two when it moves to another month: it is added there first).
 - **Several lines and lists** — Shift+Enter starts a new line (Enter saves); lines starting with `- ` or `1. `
   are shown as a list.
 - On a **person's page** their open notes are listed: what to ask them next time you meet.
