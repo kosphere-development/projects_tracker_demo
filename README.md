@@ -276,9 +276,10 @@ GitHub, a push from a laptop, a merged pull request. It checks `tracker.yaml`, t
 project files. It:
 
 1. **fixes formatting slips** by itself, in a separate commit by *tracker-bot*
-   (*“tracker-bot: fix formatting in people.yaml”*);
+   (*“tracker-bot: fix formatting in people.yaml”*), and **renames an activity plan's file** to match the plan's
+   name when it doesn't (*“tracker-bot: name activity plan files after their plans”*);
 2. **checks the data across files** — dates, ids, a role or person that does not exist, a stage type that is not
-   in the catalog, in activity plans times, statuses and `after` links (no loops) — things that are valid YAML
+   in the catalog, in activity plans times, statuses, `after` links (no loops) and two plans with the same name — things that are valid YAML
    but still wrong;
 3. **keeps one issue, “Tracker data problems”,** listing what needs a person, with a link to each line and an
    edit link. The issue updates on every run and **closes itself** when everything passes.
@@ -329,7 +330,7 @@ stage-types.yaml      # catalog of stage types
 roles.yaml            # catalog of roles
 people.yaml           # people
 projects/<id>.yaml    # one file per project; <id> is the file name
-activities/<id>.yaml  # one file per activity plan (a release night…)
+activities/<name>.yaml # one file per activity plan (a release night…), named after the plan
 activity-statuses.yaml # statuses of activities (optional: defaults are used without it)
 notes/<YYYY-MM>.yaml  # Notes: one file per month
 ```
@@ -483,10 +484,10 @@ stages:
 | `envs.*[].url` | yes | The address (`http`/`https`); keep it in quotes. |
 | `envs.*[].label` | no | Text shown instead of the address. |
 
-### `activities/<id>.yaml` — an activity plan
+### `activities/<name>.yaml` — an activity plan
 
 ```yaml
-# activities/atlas-go-live-night.yaml (part)
+# activities/Atlas go-live night.yaml (part)
 name: Atlas go-live night
 project: atlas-payments
 description: "Night of 20 → 21 Dec: switch card and instant payments to the new gateway. Go / no-go call at 02:30."
@@ -500,7 +501,7 @@ activities:
 
 | Field | Required | Meaning |
 |---|---|---|
-| `name` | yes | The plan's name. Its id is the file name. |
+| `name` | yes | The plan's name, and also its file name (`/ \ : * ? " < > |` become `-`). Two plans can't share a name; renaming a plan in the app renames its file. |
 | `project` | no | A project id: the plan shows on that project's page and timeline. |
 | `description` | no | A line or two about the plan. |
 | `activities[].id` | yes | Short id, unique in the plan; `after` refers to it. |
