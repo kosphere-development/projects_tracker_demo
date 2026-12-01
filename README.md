@@ -84,20 +84,28 @@ in **hours** — what happens when, in which order, and who does it.
   what it waits for and what comes next, the comment, and its **status** — change it right there (one commit).
   *Edit* changes everything else; *+ Then* adds the next step after it and *+ Before* a step it waits for,
   both already linked.
-- **The time line** — while a plan runs, a red line marks the time **by itself**, moves on and stays in view;
+- **The time line** — while a plan runs, a red line marks the time **by itself**, moves on and stays in view
+  (zoom or scroll to another part and the view stays there; *Now* brings it back to the line);
   above the chart, *Running* lists what is under way (with the minutes left) and *Next* what starts next.
   The part of each block already behind the line is drawn stronger.
 - **Test run** — starts a violet test line at the start of the plan, at ×1, ×10, ×60 or ×300 speed, with
   *Pause* and *Stop*: a quick way to walk through the night before it happens. Nothing is saved.
 - **Drag blocks** (with write access, mouse) to move them by 5-minute steps, or drag an edge to change the
-  start or the end; **Save** writes all changes in one commit.
+  start or the end; **Save** writes all changes in one commit. With *Steps that follow move too* (on by default),
+  the steps that wait for the one you move — and the ones after them — move by as much as its end did.
+  The same option shows in *Edit* when you change a step's time: *Also move the 9 steps that follow by +15 min*.
+- **Move plan** — the release moved to another night? Give the first step its new start and **every step moves
+  by as much**: durations, gaps and what runs in parallel stay as they are. You see it on the timeline first;
+  *Save* writes it in one commit.
 - **Statuses** — *Planned, In progress, Blocked, Dependency, Done* by default; their names, order and colours
   are set in Settings → *Activity statuses*.
 - On a **project page**, the *Activities* block lists the project's plans and starts a new one.
 
 ![A plan: release night](docs/img/26-activity-plan.png)
 
-![Editing an activity](docs/img/27-activity-edit.png)
+![Editing an activity: a new start, and the steps that follow move too](docs/img/27-activity-edit.png)
+
+![Move plan: the whole night a week later](docs/img/31-move-plan.png)
 
 ## Projects
 
