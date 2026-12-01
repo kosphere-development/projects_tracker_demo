@@ -98,6 +98,10 @@ in **hours** — what happens when, in which order, and who does it.
 - **Move plan** — the release moved to another night? Give the first step its new start and **every step moves
   by as much**: durations, gaps and what runs in parallel stay as they are. You see it on the timeline first;
   *Save* writes it in one commit.
+- **Filters** — *Person*, *Role* (DevOps, QA…) or *Team*: the steps of whoever you pick get a violet outline
+  and the rest turn paler; nothing is hidden, so you still see the whole night. A counter says how many steps
+  match (*7 of 45 steps*), the list below is marked the same way, and the choice stays in the address to share.
+  A person's team is set in People → *Edit* (`team` in `people.yaml`).
 - **Date status** — is the plan's date settled? *Date confirmed*, *Awaiting approval* or *Date blocked*, with a
   note (who approves, why it is blocked). Change it right on the plan page, next to the date (one commit), or in
   *Edit plan*. It shows on the plan's card and in colour on its marker on the main timeline. The list is the
@@ -111,6 +115,8 @@ in **hours** — what happens when, in which order, and who does it.
 ![Editing an activity: a new start, and the steps that follow move too](docs/img/27-activity-edit.png)
 
 ![Move plan: the whole night a week later](docs/img/31-move-plan.png)
+
+![Filter: the Platform team's steps outlined, the rest paler](docs/img/32-activity-filter.png)
 
 ## Projects
 
@@ -420,6 +426,7 @@ jira: "https://jira.demo.example.com"
 | `id` | yes | Used in projects' `roles` and in notes' `person`. |
 | `name` | yes | Full name. |
 | `roles` | no | Role ids from `roles.yaml` — what the person usually does. |
+| `team` | no | The team or stream the person works in (free text: *Platform*, *QA*…); activity plans can highlight a team's steps. |
 | `email`, `phone` | no | Shown on the contact card, with a copy button. Keep them in quotes. |
 
 ### `projects/<id>.yaml` — a project
