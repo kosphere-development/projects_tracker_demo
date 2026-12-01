@@ -1,6 +1,8 @@
 name: Atlas go-live night
 project: atlas-payments
 description: "Night of 20 → 21 Dec: switch card and instant payments to the new gateway. Go / no-go call at 02:30."
+date_status: awaiting_approval
+date_note: "Waiting for the CAB approval of the go-live window (ATLAS-131)"
 activities:
   - { id: freeze, name: Change freeze and comms, start: "2026-12-20 21:00", end: "2026-12-20 21:30", owner: amara, status: planned }
   - { id: backup, name: Database backup, start: "2026-12-20 21:30", end: "2026-12-20 22:30", owner: ivan, status: planned, after: [ freeze ] }

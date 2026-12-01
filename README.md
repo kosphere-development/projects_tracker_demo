@@ -98,6 +98,10 @@ in **hours** — what happens when, in which order, and who does it.
 - **Move plan** — the release moved to another night? Give the first step its new start and **every step moves
   by as much**: durations, gaps and what runs in parallel stay as they are. You see it on the timeline first;
   *Save* writes it in one commit.
+- **Date status** — is the plan's date settled? *Date confirmed*, *Awaiting approval* or *Date blocked*, with a
+  note (who approves, why it is blocked). Change it right on the plan page, next to the date (one commit), or in
+  *Edit plan*. It shows on the plan's card and in colour on its marker on the main timeline. The list is the
+  same for every project; Settings → *Date statuses of plans* lets you change it.
 - **Statuses** — *Planned, In progress, Blocked, Dependency, Done* by default; their names, order and colours
   are set in Settings → *Activity statuses*.
 - On a **project page**, the *Activities* block lists the project's plans and starts a new one.
@@ -513,6 +517,8 @@ activities:
 | `name` | yes | The plan's name, and also its file name (`/ \ : * ? " < > |` become `-`). Two plans can't share a name; renaming a plan in the app renames its file. |
 | `project` | no | A project id: the plan shows on that project's page and timeline. |
 | `description` | no | A line or two about the plan. |
+| `date_status` | no | Is the date settled: an id from `date-statuses.yaml` (or the defaults `confirmed`, `awaiting_approval`, `blocked`). |
+| `date_note` | no | Why, or who approves; shown next to the date status. |
 | `activities[].id` | yes | Short id, unique in the plan; `after` refers to it. |
 | `activities[].name` | yes | What is done. |
 | `activities[].start`, `end` | yes | `"YYYY-MM-DD HH:MM"`, in quotes; local time as written (no time zones). |
@@ -533,6 +539,17 @@ activities:
 ```
 
 Without this file these five are used. Saving *Activity statuses* in Settings creates it.
+
+### `date-statuses.yaml` — whether a plan's date is settled (optional)
+
+```yaml
+- { id: confirmed,         name: Date confirmed,    color: green }
+- { id: awaiting_approval, name: Awaiting approval, color: orange }
+- { id: blocked,           name: Date blocked,      color: red }
+```
+
+Without this file these three are used, for every plan. Saving *Date statuses of plans* in Settings creates it;
+from then on add, rename or recolour them there.
 
 ### `notes/<YYYY-MM>.yaml` — notes of one month
 
