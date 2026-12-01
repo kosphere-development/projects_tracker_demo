@@ -360,7 +360,7 @@ files refer to. Every file below is taken from this demo.
 ### `tracker.yaml` — workspace
 
 ```yaml
-workspace: KoSphere Demo Portfolio
+workspace: koSphere Demo Portfolio
 jira: "https://jira.demo.example.com"
 ```
 
