@@ -91,7 +91,8 @@ in **hours** — what happens when, in which order, and who does it.
 - **Test run** — starts a violet test line at the start of the plan, at ×1, ×10, ×60 or ×300 speed, with
   *Pause* and *Stop*: a quick way to walk through the night before it happens. Nothing is saved.
 - **Drag blocks** (with write access, mouse) to move them by 5-minute steps, or drag an edge to change the
-  start or the end; **Save** writes all changes in one commit. With *Steps that follow move too* (on by default),
+  start or the end; drag **up or down** to put a step on another row (it keeps that row; *Row → Automatic* in
+  *Edit* lets the tracker place it again). **Save** writes all changes in one commit. With *Steps that follow move too* (on by default),
   the steps that wait for the one you move — and the ones after them — move by as much as its end did.
   The same option shows in *Edit* when you change a step's time: *Also move the 9 steps that follow by +15 min*.
 - **Move plan** — the release moved to another night? Give the first step its new start and **every step moves
@@ -519,6 +520,7 @@ activities:
 | `activities[].status` | no | A status id from `activity-statuses.yaml` (or the defaults). |
 | `activities[].after` | no | Ids of activities that must finish first; drawn as arrows. |
 | `activities[].comment` | no | Free text, shown in the activity's card. |
+| `activities[].lane` | no | The row on the plan's timeline, from 1, set by dragging the block up or down (or *Row* in *Edit*). Without it the row is chosen automatically; if two steps set to one row overlap, the later one goes to the next free row. |
 
 ### `activity-statuses.yaml` — statuses of activities (optional)
 
