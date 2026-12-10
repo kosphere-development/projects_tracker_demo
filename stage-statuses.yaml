@@ -1,0 +1,5 @@
+# Statuses of a project's stages, in this order (Settings → Stage statuses). Green counts as completed.
+- { id: planned, name: Planned, color: slate }
+- { id: in_progress, name: In progress, color: blue }
+- { id: completed, name: Completed, color: green }
+- { id: blocked, name: Blocked, color: red }

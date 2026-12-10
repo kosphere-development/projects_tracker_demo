@@ -1,11 +1,11 @@
 name: Aurora Corporate Website
 description: New brand and website
 stages:
-  - { type: discovery, start: 2026-10-05, end: 2026-10-30 }
-  - { type: design, label: Brand & UX, start: 2026-11-02, end: 2026-12-18 }
-  - { type: dev, start: 2027-01-04, end: 2027-02-26 }
-  - { type: acceptance, start: 2027-03-01, end: 2027-03-12 }
-  - { type: prod, label: Launch, start: 2027-03-15, end: 2027-03-19 }
+  - { type: discovery, start: 2026-10-05, end: 2026-10-30, status: completed }
+  - { type: design, label: Brand & UX, start: 2026-11-02, end: 2026-12-18, status: in_progress }
+  - { type: dev, start: 2027-01-04, end: 2027-02-26, status: planned }
+  - { type: acceptance, start: 2027-03-01, end: 2027-03-12, status: planned }
+  - { type: prod, label: Launch, start: 2027-03-15, end: 2027-03-19, status: planned }
 roles:
   head: olivia
   pm: sofia

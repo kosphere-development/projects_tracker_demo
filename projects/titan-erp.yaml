@@ -1,13 +1,13 @@
 name: Titan ERP Upgrade
 description: Upgrade of finance and supply chain ERP
 stages:
-  - { type: discovery, start: 2026-01-12, end: 2026-02-27 }
-  - { type: dev, label: Build, start: 2026-03-02, end: 2026-09-25 }
-  - { type: integration, start: 2026-09-28, end: 2026-10-30 }
-  - { type: acceptance, label: CAT, start: 2026-11-02, end: 2026-12-11 }
-  - { label: Year-end freeze, start: 2026-12-14, end: 2027-01-08 }
-  - { type: acceptance, label: UAT, start: 2027-01-11, end: 2027-02-05 }
-  - { type: prod, label: Go-live, start: 2027-02-08, end: 2027-03-31 }
+  - { type: discovery, start: 2026-01-12, end: 2026-02-27, status: completed }
+  - { type: dev, label: Build, start: 2026-03-02, end: 2026-09-25, status: completed }
+  - { type: integration, start: 2026-09-28, end: 2026-10-30, status: completed }
+  - { type: acceptance, label: CAT, start: 2026-11-02, end: 2026-12-11, status: in_progress }
+  - { label: Year-end freeze, start: 2026-12-14, end: 2027-01-08, status: planned }
+  - { type: acceptance, label: UAT, start: 2027-01-11, end: 2027-02-05, status: planned }
+  - { type: prod, label: Go-live, start: 2027-02-08, end: 2027-03-31, status: planned }
 roles:
   head: olivia
   pm: amara

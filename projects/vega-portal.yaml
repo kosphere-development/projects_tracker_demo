@@ -1,12 +1,12 @@
 name: Vega Customer Portal
 description: Self-service portal for business customers
 stages:
-  - { type: design, start: 2026-02-02, end: 2026-03-13 }
-  - { type: dev, start: 2026-03-16, end: 2026-07-31 }
-  - { type: acceptance, label: UAT, start: 2026-08-03, end: 2026-09-11 }
-  - { type: prod, label: Launch, start: 2026-09-28, end: 2026-10-30 }
-  - { type: hypercare, start: 2026-11-02, end: 2026-12-18 }
-  - { type: maintenance, start: 2026-12-21, end: 2027-06-30 }
+  - { type: design, start: 2026-02-02, end: 2026-03-13, status: completed }
+  - { type: dev, start: 2026-03-16, end: 2026-07-31, status: completed }
+  - { type: acceptance, label: UAT, start: 2026-08-03, end: 2026-09-11, status: completed }
+  - { type: prod, label: Launch, start: 2026-09-28, end: 2026-10-30, status: completed }
+  - { type: hypercare, start: 2026-11-02, end: 2026-12-18, status: in_progress }
+  - { type: maintenance, start: 2026-12-21, end: 2027-06-30, status: planned }
 roles:
   head: olivia
   pm: daniel

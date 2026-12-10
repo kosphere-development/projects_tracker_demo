@@ -1,12 +1,12 @@
 name: Pegasus Public API
 description: Public API and developer portal for partners
 stages:
-  - { type: design, label: API design, start: 2026-07-06, end: 2026-08-14 }
-  - { type: dev, label: v1, start: 2026-08-17, end: 2026-11-27 }
-  - { type: pilot, label: Partner beta, start: 2026-11-16, end: 2027-01-29 }
-  - { type: dev, label: v1.1, start: 2026-12-07, end: 2027-02-12 }
-  - { type: security, start: 2027-01-25, end: 2027-02-12 }
-  - { type: prod, label: GA, start: 2027-02-15, end: 2027-04-30 }
+  - { type: design, label: API design, start: 2026-07-06, end: 2026-08-14, status: completed }
+  - { type: dev, label: v1, start: 2026-08-17, end: 2026-11-27, status: completed }
+  - { type: pilot, label: Partner beta, start: 2026-11-16, end: 2027-01-29, status: in_progress }
+  - { type: dev, label: v1.1, start: 2026-12-07, end: 2027-02-12, status: in_progress }
+  - { type: security, start: 2027-01-25, end: 2027-02-12, status: planned }
+  - { type: prod, label: GA, start: 2027-02-15, end: 2027-04-30, status: planned }
 roles:
   head: marcus
   pm: sofia

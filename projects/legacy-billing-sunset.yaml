@@ -1,9 +1,9 @@
 name: Legacy Billing Sunset
 description: Retiring the old billing system
 stages:
-  - { type: maintenance, label: Read-only mode, start: 2026-07-01, end: 2027-02-26 }
-  - { label: Archive & export, start: 2027-01-04, end: 2027-02-26 }
-  - { label: Decommission, start: 2027-03-01, end: 2027-03-12 }
+  - { type: maintenance, label: Read-only mode, start: 2026-07-01, end: 2027-02-26, status: in_progress }
+  - { label: Archive & export, start: 2027-01-04, end: 2027-02-26, status: planned }
+  - { label: Decommission, start: 2027-03-01, end: 2027-03-12, status: planned }
 roles:
   head: olivia
   pm: amara

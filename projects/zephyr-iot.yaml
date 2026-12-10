@@ -1,10 +1,10 @@
 name: Zephyr IoT Gateway
 description: Edge gateway for factory sensors
 stages:
-  - { type: dev, start: 2026-05-18, end: 2026-10-23 }
-  - { type: security, label: Security review, start: 2026-10-26, end: 2026-12-04 }
-  - { type: pilot, label: Factory pilot, start: 2026-12-07, end: 2027-02-26 }
-  - { type: prod, start: 2027-03-01, end: 2027-06-30 }
+  - { type: dev, start: 2026-05-18, end: 2026-10-23, status: completed }
+  - { type: security, label: Security review, start: 2026-10-26, end: 2026-12-04, status: completed }
+  - { type: pilot, label: Factory pilot, start: 2026-12-07, end: 2027-02-26, status: in_progress }
+  - { type: prod, start: 2027-03-01, end: 2027-06-30, status: planned }
 roles:
   head: marcus
   pm: daniel

@@ -1,0 +1,7 @@
+# Teams people work in (Settings → Teams); a person's team is one of these ids.
+- { id: apps,     name: Apps, color: cyan }
+- { id: data,     name: Data, color: orange }
+- { id: delivery, name: Delivery, color: pink }
+- { id: platform, name: Platform, color: lime }
+- { id: qa,       name: QA, color: blue }
+- { id: security, name: Security, color: tangerine }

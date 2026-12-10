@@ -1,11 +1,11 @@
 name: Polaris HR Suite
 description: "Hiring, onboarding and reviews in one place"
 stages:
-  - { type: discovery, start: 2027-01-11, end: 2027-02-19 }
-  - { type: design, start: 2027-02-22, end: 2027-03-26 }
-  - { type: dev, start: 2027-03-29, end: 2027-07-30 }
-  - { type: acceptance, start: 2027-08-02, end: 2027-08-27 }
-  - { type: prod, start: 2027-09-06, end: 2027-10-29 }
+  - { type: discovery, start: 2027-01-11, end: 2027-02-19, status: planned }
+  - { type: design, start: 2027-02-22, end: 2027-03-26, status: planned }
+  - { type: dev, start: 2027-03-29, end: 2027-07-30, status: planned }
+  - { type: acceptance, start: 2027-08-02, end: 2027-08-27, status: planned }
+  - { type: prod, start: 2027-09-06, end: 2027-10-29, status: planned }
 roles:
   head: olivia
   pm: amara

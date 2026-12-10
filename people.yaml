@@ -1,24 +1,24 @@
-- { id: olivia, name: Olivia Bennett, roles: [ head ], team: Delivery, email: "olivia@demo.example.com", phone: "+1 555 0100" }
-- { id: marcus, name: Marcus Lindqvist, roles: [ head, delivery ], team: Delivery, email: "marcus@demo.example.com", phone: "+1 555 0101" }
-- { id: amara, name: Amara Okafor, roles: [ pm ], team: Delivery, email: "amara@demo.example.com", phone: "+1 555 0102" }
-- { id: daniel, name: Daniel Novak, roles: [ pm ], team: Delivery, email: "daniel@demo.example.com", phone: "+1 555 0103" }
-- { id: sofia, name: Sofia Marquez, roles: [ pm, ba ], team: Delivery, email: "sofia@demo.example.com", phone: "+1 555 0104" }
-- { id: kenji, name: Kenji Watanabe, roles: [ delivery ], team: Delivery, email: "kenji@demo.example.com", phone: "+1 555 0105" }
-- { id: lena, name: Lena Fischer, roles: [ ba ], team: Delivery, email: "lena@demo.example.com", phone: "+1 555 0106" }
-- { id: rahul, name: Rahul Mehta, roles: [ architect ], team: Platform, email: "rahul@demo.example.com", phone: "+1 555 0107" }
-- { id: ingrid, name: Ingrid Halvorsen, roles: [ architect, team_lead ], team: Platform, email: "ingrid@demo.example.com", phone: "+1 555 0108" }
-- { id: tomas, name: Tomas Kowalski, roles: [ team_lead ], team: Platform, email: "tomas@demo.example.com", phone: "+1 555 0109" }
-- { id: aisha, name: Aisha Rahman, roles: [ team_lead ], team: Apps, email: "aisha@demo.example.com", phone: "+1 555 0110" }
-- { id: lucas, name: Lucas Moreau, roles: [ team_lead ], team: Apps, email: "lucas@demo.example.com", phone: "+1 555 0111" }
-- { id: mei, name: Mei Chen, roles: [ designer ], team: Apps, email: "mei@demo.example.com", phone: "+1 555 0112" }
-- { id: noah, name: Noah Adeyemi, roles: [ designer ], team: Apps, email: "noah@demo.example.com", phone: "+1 555 0113" }
-- { id: ivan, name: Ivan Petrenko, roles: [ devops ], team: Platform, email: "ivan@demo.example.com", phone: "+1 555 0114" }
-- { id: chloe, name: Chloe Dubois, roles: [ devops, sre ], team: Platform, email: "chloe@demo.example.com", phone: "+1 555 0115" }
-- { id: arjun, name: Arjun Nair, roles: [ sre ], team: Platform, email: "arjun@demo.example.com", phone: "+1 555 0116" }
-- { id: hanna, name: Hanna Virtanen, roles: [ qa ], team: QA, email: "hanna@demo.example.com", phone: "+1 555 0117" }
-- { id: diego, name: Diego Alvarez, roles: [ qa ], team: QA, email: "diego@demo.example.com", phone: "+1 555 0118" }
-- { id: yuki, name: Yuki Tanaka, roles: [ qa ], team: QA, email: "yuki@demo.example.com", phone: "+1 555 0119" }
-- { id: fatima, name: Fatima Zahra, roles: [ security ], team: Security, email: "fatima@demo.example.com", phone: "+1 555 0120" }
-- { id: peter, name: Peter Sorensen, roles: [ security ], team: Security, email: "peter@demo.example.com", phone: "+1 555 0121" }
-- { id: nadia, name: Nadia Kowalczyk, roles: [ data ], team: Data, email: "nadia@demo.example.com", phone: "+1 555 0122" }
-- { id: samuel, name: Samuel Osei, roles: [ data, architect ], team: Data, email: "samuel@demo.example.com", phone: "+1 555 0123" }
+- { id: olivia, name: Olivia Bennett, roles: [ head ], team: delivery, email: "olivia@demo.example.com", phone: "+1 555 0100" }
+- { id: marcus, name: Marcus Lindqvist, roles: [ head, delivery ], team: delivery, email: "marcus@demo.example.com", phone: "+1 555 0101" }
+- { id: amara, name: Amara Okafor, roles: [ pm ], team: delivery, email: "amara@demo.example.com", phone: "+1 555 0102" }
+- { id: daniel, name: Daniel Novak, roles: [ pm ], team: delivery, email: "daniel@demo.example.com", phone: "+1 555 0103" }
+- { id: sofia, name: Sofia Marquez, roles: [ pm, ba ], team: delivery, email: "sofia@demo.example.com", phone: "+1 555 0104" }
+- { id: kenji, name: Kenji Watanabe, roles: [ delivery ], team: delivery, email: "kenji@demo.example.com", phone: "+1 555 0105" }
+- { id: lena, name: Lena Fischer, roles: [ ba ], team: delivery, email: "lena@demo.example.com", phone: "+1 555 0106" }
+- { id: rahul, name: Rahul Mehta, roles: [ architect ], team: platform, email: "rahul@demo.example.com", phone: "+1 555 0107" }
+- { id: ingrid, name: Ingrid Halvorsen, roles: [ architect, team_lead ], team: platform, email: "ingrid@demo.example.com", phone: "+1 555 0108" }
+- { id: tomas, name: Tomas Kowalski, roles: [ team_lead ], team: platform, email: "tomas@demo.example.com", phone: "+1 555 0109" }
+- { id: aisha, name: Aisha Rahman, roles: [ team_lead ], team: apps, email: "aisha@demo.example.com", phone: "+1 555 0110" }
+- { id: lucas, name: Lucas Moreau, roles: [ team_lead ], team: apps, email: "lucas@demo.example.com", phone: "+1 555 0111" }
+- { id: mei, name: Mei Chen, roles: [ designer ], team: apps, email: "mei@demo.example.com", phone: "+1 555 0112" }
+- { id: noah, name: Noah Adeyemi, roles: [ designer ], team: apps, email: "noah@demo.example.com", phone: "+1 555 0113" }
+- { id: ivan, name: Ivan Petrenko, roles: [ devops ], team: platform, email: "ivan@demo.example.com", phone: "+1 555 0114" }
+- { id: chloe, name: Chloe Dubois, roles: [ devops, sre ], team: platform, email: "chloe@demo.example.com", phone: "+1 555 0115" }
+- { id: arjun, name: Arjun Nair, roles: [ sre ], team: platform, email: "arjun@demo.example.com", phone: "+1 555 0116" }
+- { id: hanna, name: Hanna Virtanen, roles: [ qa ], team: qa, email: "hanna@demo.example.com", phone: "+1 555 0117" }
+- { id: diego, name: Diego Alvarez, roles: [ qa ], team: qa, email: "diego@demo.example.com", phone: "+1 555 0118" }
+- { id: yuki, name: Yuki Tanaka, roles: [ qa ], team: qa, email: "yuki@demo.example.com", phone: "+1 555 0119" }
+- { id: fatima, name: Fatima Zahra, roles: [ security ], team: security, email: "fatima@demo.example.com", phone: "+1 555 0120" }
+- { id: peter, name: Peter Sorensen, roles: [ security ], team: security, email: "peter@demo.example.com", phone: "+1 555 0121" }
+- { id: nadia, name: Nadia Kowalczyk, roles: [ data ], team: data, email: "nadia@demo.example.com", phone: "+1 555 0122" }
+- { id: samuel, name: Samuel Osei, roles: [ data, architect ], team: data, email: "samuel@demo.example.com", phone: "+1 555 0123" }

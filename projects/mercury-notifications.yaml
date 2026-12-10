@@ -1,9 +1,9 @@
 name: Mercury Notifications
 description: "Push, SMS and e-mail notifications service"
 stages:
-  - { type: dev, start: 2026-11-16, end: 2026-12-04 }
-  - { type: acceptance, start: 2026-12-07, end: 2026-12-11 }
-  - { type: prod, start: 2026-12-14, end: 2026-12-18 }
+  - { type: dev, start: 2026-11-16, end: 2026-12-04, status: completed }
+  - { type: acceptance, start: 2026-12-07, end: 2026-12-11, status: in_progress }
+  - { type: prod, start: 2026-12-14, end: 2026-12-18, status: planned }
 roles:
   pm: daniel
   team_lead: aisha

@@ -5,12 +5,12 @@ links:
   - { type: jira, url: "https://jira.demo.example.com/jira/software/projects/ORION/backlog", label: Backlog }
   - { type: docs, url: "https://wiki.demo.example.com/spaces/ORION", label: Wiki }
 stages:
-  - { type: discovery, start: 2026-05-04, end: 2026-05-29 }
-  - { type: dev, label: Configuration, start: 2026-06-01, end: 2026-09-25 }
-  - { label: Data migration, start: 2026-09-28, end: 2026-12-04 }
-  - { type: acceptance, label: Dress rehearsal, start: 2026-11-30, end: 2026-12-11 }
-  - { type: prod, label: Cutover, start: 2026-12-12, end: 2026-12-13 }
-  - { type: hypercare, start: 2026-12-14, end: 2027-01-29 }
+  - { type: discovery, start: 2026-05-04, end: 2026-05-29, status: completed }
+  - { type: dev, label: Configuration, start: 2026-06-01, end: 2026-09-25, status: completed }
+  - { label: Data migration, start: 2026-09-28, end: 2026-12-04, status: in_progress }
+  - { type: acceptance, label: Dress rehearsal, start: 2026-11-30, end: 2026-12-11, status: in_progress }
+  - { type: prod, label: Cutover, start: 2026-12-12, end: 2026-12-13, status: planned }
+  - { type: hypercare, start: 2026-12-14, end: 2027-01-29, status: planned }
 roles:
   head: marcus
   pm: amara

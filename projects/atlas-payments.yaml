@@ -8,15 +8,15 @@ links:
   - { type: docs, url: "https://wiki.demo.example.com/spaces/ATLAS/runbook", label: Runbook, section: Knowledge links }
   - { type: monitoring, url: "https://status.demo.example.com/atlas", label: Status page }
 stages:
-  - { type: discovery, start: 2026-06-01, end: 2026-06-26 }
-  - { type: design, start: 2026-06-22, end: 2026-07-24 }
-  - { type: dev, start: 2026-07-27, end: 2026-10-16 }
-  - { type: integration, start: 2026-10-12, end: 2026-10-30 }
-  - { type: acceptance, label: UAT1, start: 2026-11-02, end: 2026-11-20 }
-  - { type: acceptance, label: UAT2, start: 2026-11-23, end: 2026-12-11, comment: "Second round: card payments and refunds; instant payments are retested after the vendor fix", roles: { qa: [ yuki, diego ], ba: sofia } }
-  - { type: security, label: Pen test, start: 2026-12-07, end: 2026-12-18, roles: { security: [ fatima, peter ] } }
-  - { type: prod, label: Go-live, start: 2026-12-21, end: 2027-02-26, comment: "Rollout by country: UA first, then PL and DE" }
-  - { type: hypercare, start: 2027-03-01, end: 2027-03-26 }
+  - { type: discovery, start: 2026-06-01, end: 2026-06-26, status: completed }
+  - { type: design, start: 2026-06-22, end: 2026-07-24, status: completed }
+  - { type: dev, start: 2026-07-27, end: 2026-10-16, status: completed }
+  - { type: integration, start: 2026-10-12, end: 2026-10-30, status: completed }
+  - { type: acceptance, label: UAT1, start: 2026-11-02, end: 2026-11-20, status: completed }
+  - { type: acceptance, label: UAT2, start: 2026-11-23, end: 2026-12-11, status: in_progress, comment: "Second round: card payments and refunds; instant payments are retested after the vendor fix", roles: { qa: [ yuki, diego ], ba: sofia } }
+  - { type: security, label: Pen test, start: 2026-12-07, end: 2026-12-18, status: in_progress, roles: { security: [ fatima, peter ] } }
+  - { type: prod, label: Go-live, start: 2026-12-21, end: 2027-02-26, status: planned, comment: "Rollout by country: UA first, then PL and DE" }
+  - { type: hypercare, start: 2027-03-01, end: 2027-03-26, status: planned }
 roles:
   head: olivia
   pm: amara

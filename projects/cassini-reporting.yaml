@@ -1,10 +1,10 @@
 name: Cassini Regulatory Reporting
 description: Quarterly reports for the regulator — fixed deadline
 stages:
-  - { type: dev, start: 2026-07-13, end: 2026-10-23 }
-  - { type: acceptance, label: UAT, start: 2026-10-26, end: 2026-12-02 }
-  - { type: prod, label: Deadline release, start: 2026-12-07, end: 2026-12-31 }
-  - { type: maintenance, start: 2027-01-04, end: 2027-12-31 }
+  - { type: dev, start: 2026-07-13, end: 2026-10-23, status: completed }
+  - { type: acceptance, label: UAT, start: 2026-10-26, end: 2026-12-02, status: completed }
+  - { type: prod, label: Deadline release, start: 2026-12-07, end: 2026-12-31, status: in_progress }
+  - { type: maintenance, start: 2027-01-04, end: 2027-12-31, status: planned }
 roles:
   head: olivia
   pm: sofia

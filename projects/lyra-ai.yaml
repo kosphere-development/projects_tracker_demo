@@ -1,10 +1,10 @@
 name: Lyra AI Assistant
 description: AI assistant for the support team
 stages:
-  - { type: discovery, label: Research & prototypes, start: 2026-11-02, end: 2026-12-18 }
-  - { type: design, start: 2027-01-04, end: 2027-02-05 }
-  - { type: dev, start: 2027-02-08, end: 2027-05-14 }
-  - { type: pilot, start: 2027-05-17, end: 2027-06-25 }
+  - { type: discovery, label: Research & prototypes, start: 2026-11-02, end: 2026-12-18, status: in_progress }
+  - { type: design, start: 2027-01-04, end: 2027-02-05, status: planned }
+  - { type: dev, start: 2027-02-08, end: 2027-05-14, status: planned }
+  - { type: pilot, start: 2027-05-17, end: 2027-06-25, status: planned }
 roles:
   head: marcus
   pm: sofia

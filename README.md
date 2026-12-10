@@ -52,7 +52,8 @@ The home page: every project as a row, every stage as a coloured bar on one shar
   see [Activities](#activities).
 
 **Stage details.** Click any bar (or an item in *Next 14 days*) to open its card: dates, length, whether it is done,
-in progress (with days left) or upcoming, the stage's comment, the project description, all of its stages with the current one marked
+in progress (with days left) or upcoming, its **status** (*Planned, In progress, Completed, Blocked*, set in the stage
+editor), the stage's comment, the project description, all of its stages with the current one marked
 *now*, the team and every environment link.
 
 **A team per stage.** A stage can have its own people for a role — say, other QA on UAT2 — marked *only this stage*;
@@ -101,7 +102,7 @@ in **hours** — what happens when, in which order, and who does it.
 - **Filters** — *Person*, *Role* (DevOps, QA…) or *Team*: the steps of whoever you pick get a violet outline
   and the rest turn paler; nothing is hidden, so you still see the whole night. A counter says how many steps
   match (*7 of 45 steps*), the list below is marked the same way, and the choice stays in the address to share.
-  A person's team is set in People → *Edit* (`team` in `people.yaml`).
+  A person's team is picked in People → *Edit* from the teams in `teams.yaml` (Settings → *Teams*).
 - **Date status** — is the plan's date settled? *Date confirmed*, *Awaiting approval* or *Date blocked*, with a
   note (who approves, why it is blocked). Change it right on the plan page, next to the date (one commit), or in
   *Edit plan*. It shows on the plan's card and in colour on its marker on the main timeline. The list is the
@@ -251,7 +252,9 @@ and opens a project, a person or an environment link straight from the results. 
 - **Workspace** — the workspace name and the optional **Jira address** (ticket keys in notes then link to Jira).
 - **Stage types** — name and colour of each type used on the timeline.
 - **Roles** — the roles people can have; *primary* roles are shown as project leads.
+- **Teams** — the teams people work in, with their colour on a plan's *Teams* view.
 - **Activity statuses** — the statuses of activities, in order, with their colours.
+- **Stage statuses** — the statuses of stages; a stage past its end whose status is not green (*Completed*) is on Red Flag.
 - **Automatic data check** — installs the data check bot (see [below](#automatic-fixes-add-the-data-check-bot-to-your-repository)).
 - **Connection** — which repository and branch are open, and whether you can edit.
 - **Notes repository** — where your own notes are kept (see [Private notes](#private-notes-a-repository-of-your-own)).
@@ -348,9 +351,11 @@ tracker.yaml          # workspace settings
 stage-types.yaml      # catalog of stage types
 roles.yaml            # catalog of roles
 people.yaml           # people
+teams.yaml            # catalog of teams
 projects/<id>.yaml    # one file per project; <id> is the file name
 activities/<name>.yaml # one file per activity plan (a release night…), named after the plan
 activity-statuses.yaml # statuses of activities (optional: defaults are used without it)
+stage-statuses.yaml   # statuses of stages (optional: defaults are used without it)
 notes/<YYYY-MM>.yaml  # Notes: one file per month
 ```
 
@@ -413,6 +418,23 @@ jira: "https://jira.demo.example.com"
 | `name` | yes | Shown next to people. |
 | `primary` | no | `true`: people in this role are the project's **leads** on the Projects page. |
 
+### `teams.yaml` — teams
+
+```yaml
+- { id: apps,     name: Apps, color: cyan }
+- { id: data,     name: Data, color: orange }
+- { id: delivery, name: Delivery, color: pink }
+- { id: platform, name: Platform, color: lime }
+- { id: qa,       name: QA, color: blue }
+- { id: security, name: Security, color: tangerine }
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| `id` | yes | Used as a person's `team` in `people.yaml`. |
+| `name` | yes | Shown on an activity plan's *Team* filter and *Teams* view. |
+| `color` | yes | The team's colour on the *Teams* view. |
+
 ### `people.yaml` — people
 
 ```yaml
@@ -426,7 +448,7 @@ jira: "https://jira.demo.example.com"
 | `id` | yes | Used in projects' `roles` and in notes' `person`. |
 | `name` | yes | Full name. |
 | `roles` | no | Role ids from `roles.yaml` — what the person usually does. |
-| `team` | no | The team or stream the person works in (free text: *Platform*, *QA*…); activity plans can highlight a team's steps. |
+| `team` | no | A team id from `teams.yaml` (`platform`, `qa`…); activity plans can highlight a team's steps and group them by team. |
 | `email`, `phone` | no | Shown on the contact card, with a copy button. Keep them in quotes. |
 
 ### `projects/<id>.yaml` — a project
@@ -496,6 +518,7 @@ stages:
 | `stages[].start`, `stages[].end` | yes | First and last day of the stage. |
 | `stages[].type` | no | A stage type id: gives the colour and the name. |
 | `stages[].label` | no | The stage's own name (*UAT2*, *Go-live*); shown instead of the type's name. |
+| `stages[].status` | no | A stage status id from `stage-statuses.yaml` (`planned`, `in_progress`, `completed`, `blocked` by default). A stage past its end that is not completed is shown on Red Flag. |
 | `stages[].comment` | no | Free text about the stage (scope, risks…), shown next to its dates and in its details. |
 | `stages[].roles` | no | The team for this stage only, like the project's `roles`. A role set here replaces the project's for this stage; other roles come from the project. |
 | `roles` | no | Role id → one person id, or a list of them. |

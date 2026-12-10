@@ -1,12 +1,12 @@
 name: Sirius Logistics Tracking
 description: Real-time tracking for the delivery fleet
 stages:
-  - { type: discovery, start: 2026-03-02, end: 2026-03-27 }
-  - { type: dev, start: 2026-03-30, end: 2026-09-04 }
-  - { type: acceptance, start: 2026-09-07, end: 2026-10-09 }
-  - { type: pilot, label: "Pilot: Warsaw", start: 2026-10-19, end: 2026-12-11 }
-  - { type: pilot, label: "Pilot: Kyiv", start: 2026-11-16, end: 2027-01-15 }
-  - { type: prod, label: Rollout, start: 2027-01-18, end: 2027-04-30 }
+  - { type: discovery, start: 2026-03-02, end: 2026-03-27, status: completed }
+  - { type: dev, start: 2026-03-30, end: 2026-09-04, status: completed }
+  - { type: acceptance, start: 2026-09-07, end: 2026-10-09, status: completed }
+  - { type: pilot, label: "Pilot: Warsaw", start: 2026-10-19, end: 2026-12-11, status: in_progress }
+  - { type: pilot, label: "Pilot: Kyiv", start: 2026-11-16, end: 2027-01-15, status: in_progress }
+  - { type: prod, label: Rollout, start: 2027-01-18, end: 2027-04-30, status: planned }
 roles:
   head: marcus
   pm: daniel
