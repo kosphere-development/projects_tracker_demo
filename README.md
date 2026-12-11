@@ -21,7 +21,7 @@ default — everything in it (companies, people, contacts, links, ids) is fictio
 - [Project page](#project-page)
 - [Notes](#notes)
 - [Private notes: a repository of your own](#private-notes-a-repository-of-your-own)
-- [People](#people)
+- [Members](#members)
 - [Search](#search)
 - [Settings](#settings)
 - [When a data file has a mistake](#when-a-data-file-has-a-mistake)
@@ -102,7 +102,7 @@ in **hours** — what happens when, in which order, and who does it.
 - **Filters** — *Person*, *Role* (DevOps, QA…) or *Team*: the steps of whoever you pick get a violet outline
   and the rest turn paler; nothing is hidden, so you still see the whole night. A counter says how many steps
   match (*7 of 45 steps*), the list below is marked the same way, and the choice stays in the address to share.
-  A person's team is picked in People → *Edit* from the teams in `config/teams.yaml` (Settings → *Teams*).
+  A person's team is picked in Members → *Edit* from the teams in `config/teams.yaml` (Settings → *Teams*).
 - **Date status** — is the plan's date settled? *Date confirmed*, *Awaiting approval* or *Date blocked*, with a
   note (who approves, why it is blocked). Change it right on the plan page, next to the date (one commit), or in
   *Edit plan*. It shows on the plan's card and in colour on its marker on the main timeline. The list is the
@@ -231,12 +231,12 @@ The setting is saved in this browser for this shared repository; *Stop using thi
 
 ![Notes from the private repository](docs/img/21-notes-private.png)
 
-## People
+## Members
 
 Everyone in the workspace with their roles and number of projects. A person's page shows their contacts, roles,
 the projects they are on (with their role in each), those projects on a timeline, and the open notes about them.
 
-![People](docs/img/07-people.png)
+![Members](docs/img/07-people.png)
 
 ![Person](docs/img/08-person.png)
 
@@ -294,11 +294,11 @@ check bot when it is not installed yet.
 
 The tracker can install a small **GitHub Actions workflow** — the data check bot — into your data repository.
 It then runs on GitHub **on every change to the data on `main`, whoever makes it**: the tracker, someone editing on
-GitHub, a push from a laptop, a merged pull request. It checks `config/tracker.yaml`, the catalogs, `config/people.yaml` and the
+GitHub, a push from a laptop, a merged pull request. It checks `config/tracker.yaml`, the catalogs, `config/members.yaml` and the
 project files. It:
 
 1. **fixes formatting slips** by itself, in a separate commit by *tracker-bot*
-   (*“tracker-bot: fix formatting in config/people.yaml”*), and **renames an activity plan's file** to match the plan's
+   (*“tracker-bot: fix formatting in config/members.yaml”*), and **renames an activity plan's file** to match the plan's
    name when it doesn't (*“tracker-bot: name activity plan files after their plans”*);
 2. **checks the data across files** — dates, ids, a role or person that does not exist, a stage type that is not
    in the catalog, in activity plans times, statuses, `after` links (no loops) and two plans with the same name — things that are valid YAML
@@ -318,16 +318,16 @@ the bot itself then runs with GitHub's own token, not yours.
 The section then shows the installed version, offers **Update** when a newer one is out, links to its runs on
 GitHub, and can **remove** it again (one commit; your data files are not touched).
 
-**What a run reports** — here is the real output for three mistakes: a missing brace in `config/people.yaml`,
+**What a run reports** — here is the real output for three mistakes: a missing brace in `config/members.yaml`,
 an unclosed quote in `config/roles.yaml`, and a project whose PM is typed as `amra` instead of `amara`:
 
 > ### Tracker data check
 >
 > **Formatting fixed automatically** (separate commit):
-> - config/people.yaml:3 — missing closing brace added
+> - config/members.yaml:3 — missing closing brace added
 >
 > **Needs a person (2):**
-> - projects/atlas-payments.yaml:15 — pm: person "amra" is not in config/people.yaml
+> - projects/atlas-payments.yaml:15 — pm: person "amra" is not in config/members.yaml
 > - config/roles.yaml:14 — the file can't be read here: Missing closing "quote
 
 The two remaining problems also go into the *Tracker data problems* issue, and each shows as an annotation on
@@ -351,7 +351,7 @@ config/                # settings; config/README.md describes every file and its
   tracker.yaml         # workspace settings
   stage-types.yaml     # catalog of stage types
   roles.yaml           # catalog of roles
-  people.yaml          # people
+  members.yaml         # members
   teams.yaml           # catalog of teams
   activity-statuses.yaml # statuses of activities (optional: defaults are used without it)
   stage-statuses.yaml  # statuses of stages (optional: defaults are used without it)
@@ -415,7 +415,7 @@ jira: "https://jira.demo.example.com"
 
 | Field | Required | Meaning |
 |---|---|---|
-| `id` | yes | Used in `config/people.yaml` and in each project's `roles`. |
+| `id` | yes | Used in `config/members.yaml` and in each project's `roles`. |
 | `name` | yes | Shown next to people. |
 | `primary` | no | `true`: people in this role are the project's **leads** on the Projects page. |
 
@@ -432,11 +432,11 @@ jira: "https://jira.demo.example.com"
 
 | Field | Required | Meaning |
 |---|---|---|
-| `id` | yes | Used as a person's `team` in `config/people.yaml`. |
+| `id` | yes | Used as a person's `team` in `config/members.yaml`. |
 | `name` | yes | Shown on an activity plan's *Team* filter and *Teams* view. |
 | `color` | yes | The team's colour on the *Teams* view. |
 
-### `config/people.yaml` — people
+### `config/members.yaml` — members
 
 ```yaml
 - { id: olivia, name: Olivia Bennett,   roles: [ head ],           email: "olivia@demo.example.com", phone: "+1 555 0100" }

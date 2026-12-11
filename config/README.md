@@ -15,11 +15,12 @@ and can be changed at any time.
 | `stage-statuses.yaml` | Statuses of a stage (Planned, In progress, Completed…) | Settings → Stage statuses |
 | `roles.yaml` | Roles in a project's team | Settings → Roles |
 | `teams.yaml` | Teams people work in, with a colour | Settings → Teams |
-| `people.yaml` | People, their roles, team and contacts | People |
+| `members.yaml` | Members: their roles, team and contacts | Members |
 | `activity-statuses.yaml` | Statuses of the steps of an activity plan | Settings → Activity statuses |
 | `date-statuses.yaml` | Whether a plan's date is settled | Settings → Date statuses |
 | `jobs.yaml` | Repositories whose GitHub Actions the Jobs tab shows | Jobs → Configure |
 | `issues.yaml` | Repositories whose issues the Issues tab shows | Issues → Configure |
+| `agent-sessions.yaml` | Which Claude session each AI agent runs in (`- agent: <name>`, `session: local_<id>`, `title:`), for Open session on the Agents tab | By hand (the main session) |
 
 Projects (`projects/`), activity plans (`activities/`) and notes (`notes/`) are not settings and stay outside this
 folder.
@@ -29,7 +30,7 @@ folder.
 ```yaml
 workspace: My Workspace                      # the name in the header
 jira: "https://your-company.atlassian.net"   # optional: ticket keys like ABC-123 in notes link here
-hidden_tabs: [ jobs, issues ]                # optional: overview, timeline, activities, jobs, issues, projects, notes, people
+hidden_tabs: [ jobs, issues ]                # optional: overview, timeline, activities, jobs, issues, projects, notes, members
 ```
 
 ## stage-types.yaml
@@ -66,7 +67,7 @@ The order of the lines is the order in the app. Green (or emerald) counts as don
 - { id: platform, name: Platform, color: orange }
 ```
 
-## people.yaml
+## members.yaml
 
 ```yaml
 - { id: jane, name: Jane Doe, roles: [ pm ], team: core, email: "jane@example.com", phone: "+1 555 0100" }
