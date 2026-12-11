@@ -102,7 +102,7 @@ in **hours** — what happens when, in which order, and who does it.
 - **Filters** — *Person*, *Role* (DevOps, QA…) or *Team*: the steps of whoever you pick get a violet outline
   and the rest turn paler; nothing is hidden, so you still see the whole night. A counter says how many steps
   match (*7 of 45 steps*), the list below is marked the same way, and the choice stays in the address to share.
-  A person's team is picked in People → *Edit* from the teams in `teams.yaml` (Settings → *Teams*).
+  A person's team is picked in People → *Edit* from the teams in `config/teams.yaml` (Settings → *Teams*).
 - **Date status** — is the plan's date settled? *Date confirmed*, *Awaiting approval* or *Date blocked*, with a
   note (who approves, why it is blocked). Change it right on the plan page, next to the date (one commit), or in
   *Edit plan*. It shows on the plan's card and in colour on its marker on the main timeline. The list is the
@@ -294,11 +294,11 @@ check bot when it is not installed yet.
 
 The tracker can install a small **GitHub Actions workflow** — the data check bot — into your data repository.
 It then runs on GitHub **on every change to the data on `main`, whoever makes it**: the tracker, someone editing on
-GitHub, a push from a laptop, a merged pull request. It checks `tracker.yaml`, the catalogs, `people.yaml` and the
+GitHub, a push from a laptop, a merged pull request. It checks `config/tracker.yaml`, the catalogs, `config/people.yaml` and the
 project files. It:
 
 1. **fixes formatting slips** by itself, in a separate commit by *tracker-bot*
-   (*“tracker-bot: fix formatting in people.yaml”*), and **renames an activity plan's file** to match the plan's
+   (*“tracker-bot: fix formatting in config/people.yaml”*), and **renames an activity plan's file** to match the plan's
    name when it doesn't (*“tracker-bot: name activity plan files after their plans”*);
 2. **checks the data across files** — dates, ids, a role or person that does not exist, a stage type that is not
    in the catalog, in activity plans times, statuses, `after` links (no loops) and two plans with the same name — things that are valid YAML
@@ -318,17 +318,17 @@ the bot itself then runs with GitHub's own token, not yours.
 The section then shows the installed version, offers **Update** when a newer one is out, links to its runs on
 GitHub, and can **remove** it again (one commit; your data files are not touched).
 
-**What a run reports** — here is the real output for three mistakes: a missing brace in `people.yaml`,
-an unclosed quote in `roles.yaml`, and a project whose PM is typed as `amra` instead of `amara`:
+**What a run reports** — here is the real output for three mistakes: a missing brace in `config/people.yaml`,
+an unclosed quote in `config/roles.yaml`, and a project whose PM is typed as `amra` instead of `amara`:
 
 > ### Tracker data check
 >
 > **Formatting fixed automatically** (separate commit):
-> - people.yaml:3 — missing closing brace added
+> - config/people.yaml:3 — missing closing brace added
 >
 > **Needs a person (2):**
-> - projects/atlas-payments.yaml:15 — pm: person "amra" is not in people.yaml
-> - roles.yaml:14 — the file can't be read here: Missing closing "quote
+> - projects/atlas-payments.yaml:15 — pm: person "amra" is not in config/people.yaml
+> - config/roles.yaml:14 — the file can't be read here: Missing closing "quote
 
 The two remaining problems also go into the *Tracker data problems* issue, and each shows as an annotation on
 the run, next to its file and line. Once both are fixed, the next run closes the issue by itself.
@@ -347,22 +347,23 @@ notes strip is swiped.
 ## How the data is stored
 
 ```
-tracker.yaml          # workspace settings
-stage-types.yaml      # catalog of stage types
-roles.yaml            # catalog of roles
-people.yaml           # people
-teams.yaml            # catalog of teams
-projects/<id>.yaml    # one file per project; <id> is the file name
+config/                # settings; config/README.md describes every file and its format
+  tracker.yaml         # workspace settings
+  stage-types.yaml     # catalog of stage types
+  roles.yaml           # catalog of roles
+  people.yaml          # people
+  teams.yaml           # catalog of teams
+  activity-statuses.yaml # statuses of activities (optional: defaults are used without it)
+  stage-statuses.yaml  # statuses of stages (optional: defaults are used without it)
+projects/<id>.yaml     # one file per project; <id> is the file name
 activities/<name>.yaml # one file per activity plan (a release night…), named after the plan
-activity-statuses.yaml # statuses of activities (optional: defaults are used without it)
-stage-statuses.yaml   # statuses of stages (optional: defaults are used without it)
-notes/<YYYY-MM>.yaml  # Notes: one file per month
+notes/<YYYY-MM>.yaml   # Notes: one file per month
 ```
 
 Dates are `YYYY-MM-DD` and inclusive. Ids are short words (`acceptance`, `olivia`, `atlas-payments`) that other
 files refer to. Every file below is taken from this demo.
 
-### `tracker.yaml` — workspace
+### `config/tracker.yaml` — workspace
 
 ```yaml
 workspace: koSphere Demo Portfolio
@@ -374,7 +375,7 @@ jira: "https://jira.demo.example.com"
 | `workspace` | yes | Name shown in the header. |
 | `jira` | no | Address of your Jira: ticket keys like `ATLAS-131` in notes link to `<jira>/browse/ATLAS-131`. |
 
-### `stage-types.yaml` — stage types
+### `config/stage-types.yaml` — stage types
 
 ```yaml
 - { id: discovery,   name: Discovery,       color: purple }
@@ -395,7 +396,7 @@ jira: "https://jira.demo.example.com"
 | `name` | recommended | Shown on the timeline and in filters (the id is shown when it is missing). |
 | `color` | recommended | Without it the stages are grey. One of: `red` `rose` `pink` `fuchsia` `purple` `indigo` `blue` `sky` `cyan` `teal` `emerald` `green` `lime` `yellow` `orange` `tangerine` `brown` `slate` `gray`. |
 
-### `roles.yaml` — roles
+### `config/roles.yaml` — roles
 
 ```yaml
 - { id: head,      name: Head of Project, primary: true }
@@ -414,11 +415,11 @@ jira: "https://jira.demo.example.com"
 
 | Field | Required | Meaning |
 |---|---|---|
-| `id` | yes | Used in `people.yaml` and in each project's `roles`. |
+| `id` | yes | Used in `config/people.yaml` and in each project's `roles`. |
 | `name` | yes | Shown next to people. |
 | `primary` | no | `true`: people in this role are the project's **leads** on the Projects page. |
 
-### `teams.yaml` — teams
+### `config/teams.yaml` — teams
 
 ```yaml
 - { id: apps,     name: Apps, color: cyan }
@@ -431,11 +432,11 @@ jira: "https://jira.demo.example.com"
 
 | Field | Required | Meaning |
 |---|---|---|
-| `id` | yes | Used as a person's `team` in `people.yaml`. |
+| `id` | yes | Used as a person's `team` in `config/people.yaml`. |
 | `name` | yes | Shown on an activity plan's *Team* filter and *Teams* view. |
 | `color` | yes | The team's colour on the *Teams* view. |
 
-### `people.yaml` — people
+### `config/people.yaml` — people
 
 ```yaml
 - { id: olivia, name: Olivia Bennett,   roles: [ head ],           email: "olivia@demo.example.com", phone: "+1 555 0100" }
@@ -447,8 +448,8 @@ jira: "https://jira.demo.example.com"
 |---|---|---|
 | `id` | yes | Used in projects' `roles` and in notes' `person`. |
 | `name` | yes | Full name. |
-| `roles` | no | Role ids from `roles.yaml` — what the person usually does. |
-| `team` | no | A team id from `teams.yaml` (`platform`, `qa`…); activity plans can highlight a team's steps and group them by team. |
+| `roles` | no | Role ids from `config/roles.yaml` — what the person usually does. |
+| `team` | no | A team id from `config/teams.yaml` (`platform`, `qa`…); activity plans can highlight a team's steps and group them by team. |
 | `email`, `phone` | no | Shown on the contact card, with a copy button. Keep them in quotes. |
 
 ### `projects/<id>.yaml` — a project
@@ -518,7 +519,7 @@ stages:
 | `stages[].start`, `stages[].end` | yes | First and last day of the stage. |
 | `stages[].type` | no | A stage type id: gives the colour and the name. |
 | `stages[].label` | no | The stage's own name (*UAT2*, *Go-live*); shown instead of the type's name. |
-| `stages[].status` | no | A stage status id from `stage-statuses.yaml` (`planned`, `in_progress`, `completed`, `blocked` by default). A stage past its end that is not completed is shown on Red Flag. |
+| `stages[].status` | no | A stage status id from `config/stage-statuses.yaml` (`planned`, `in_progress`, `completed`, `blocked` by default). A stage past its end that is not completed is shown on Red Flag. |
 | `stages[].comment` | no | Free text about the stage (scope, risks…), shown next to its dates and in its details. |
 | `stages[].roles` | no | The team for this stage only, like the project's `roles`. A role set here replaces the project's for this stage; other roles come from the project. |
 | `roles` | no | Role id → one person id, or a list of them. |
@@ -547,18 +548,18 @@ activities:
 | `name` | yes | The plan's name, and also its file name (`/ \ : * ? " < > |` become `-`). Two plans can't share a name; renaming a plan in the app renames its file. |
 | `project` | no | A project id: the plan shows on that project's page and timeline. |
 | `description` | no | A line or two about the plan. |
-| `date_status` | no | Is the date settled: an id from `date-statuses.yaml` (or the defaults `confirmed`, `awaiting_approval`, `blocked`). |
+| `date_status` | no | Is the date settled: an id from `config/date-statuses.yaml` (or the defaults `confirmed`, `awaiting_approval`, `blocked`). |
 | `date_note` | no | Why, or who approves; shown next to the date status. |
 | `activities[].id` | yes | Short id, unique in the plan; `after` refers to it. |
 | `activities[].name` | yes | What is done. |
 | `activities[].start`, `end` | yes | `"YYYY-MM-DD HH:MM"`, in quotes; local time as written (no time zones). |
 | `activities[].owner` | no | Who is responsible: a person id, or a list of them. |
-| `activities[].status` | no | A status id from `activity-statuses.yaml` (or the defaults). |
+| `activities[].status` | no | A status id from `config/activity-statuses.yaml` (or the defaults). |
 | `activities[].after` | no | Ids of activities that must finish first; drawn as arrows. |
 | `activities[].comment` | no | Free text, shown in the activity's card. |
 | `activities[].lane` | no | The row on the plan's timeline, from 1, set by dragging the block up or down (or *Row* in *Edit*). Without it the row is chosen automatically; if two steps set to one row overlap, the later one goes to the next free row. |
 
-### `activity-statuses.yaml` — statuses of activities (optional)
+### `config/activity-statuses.yaml` — statuses of activities (optional)
 
 ```yaml
 - { id: planned,     name: Planned,     color: slate }
@@ -570,7 +571,7 @@ activities:
 
 Without this file these five are used. Saving *Activity statuses* in Settings creates it.
 
-### `date-statuses.yaml` — whether a plan's date is settled (optional)
+### `config/date-statuses.yaml` — whether a plan's date is settled (optional)
 
 ```yaml
 - { id: confirmed,         name: Date confirmed,    color: green }
