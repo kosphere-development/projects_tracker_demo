@@ -15,6 +15,7 @@ default — everything in it (companies, people, contacts, links, ids) is fictio
 
 ## Contents
 
+- [Red Flag](#red-flag)
 - [Timeline](#timeline)
 - [Activities](#activities)
 - [Projects](#projects)
@@ -23,15 +24,30 @@ default — everything in it (companies, people, contacts, links, ids) is fictio
 - [Private notes: a repository of your own](#private-notes-a-repository-of-your-own)
 - [Members](#members)
 - [Search](#search)
+- [Agents](#agents)
+- [Jobs and Issues](#jobs-and-issues)
 - [Settings](#settings)
 - [When a data file has a mistake](#when-a-data-file-has-a-mistake)
 - [Automatic fixes: add the data check bot to your repository](#automatic-fixes-add-the-data-check-bot-to-your-repository)
 - [Phones and tablets](#phones-and-tablets)
 - [How the data is stored](#how-the-data-is-stored)
+- [The tracker description: README-TRACKER.md](#the-tracker-description-readme-trackermd)
 - [Using your own data](#using-your-own-data)
 - [What is in this demo](#what-is-in-this-demo)
 
 ---
+
+## Red Flag
+
+The first page: what needs attention today, worked out from the data (it has no file of its own).
+
+- **Note Alert** — open notes from past days, newest first, with the person and project each is about.
+- **Projects now** — every project with something wrong, on a short timeline where the line is today: stages past
+  their end that are not completed, blocked steps of plans that have started, steps past their end that are not
+  done, a plan whose date is not confirmed yet (*Awaiting approval: Atlas go-live night*), with the days left of the
+  current stage.
+- **Failed jobs** — workflows whose latest run failed (see [Jobs and Issues](#jobs-and-issues)).
+- With nothing wrong anywhere the page shows *Everything OK, relax man* and a picture instead.
 
 ## Timeline
 
@@ -48,13 +64,25 @@ The home page: every project as a row, every stage as a coloured bar on one shar
   A stage can also have its own name — *UAT1*, *Pen test*, *Go-live* — or be a one-off without a type
   (*On hold (budget review)*).
 - **Next 14 days** — under the chart, the stages that start or end in the next two weeks, grouped by day.
-- **Activity plans** — a small marker under a project's stages (*Atlas go-live night*) opens that plan;
-  see [Activities](#activities).
+- **Stage groups** — when stages of one type overlap (*Pilot: Warsaw* and *Pilot: Kyiv* in Sirius Logistics
+  Tracking), they fold into one bar, *Pilot · 2 stages · 1 done*; a click opens it and shows the stages right
+  under it. Such a project keeps one row per stage type, so a filter or a moved stage never reshuffles it. Drag a
+  folded group to move all of its stages at once.
+- **Activity plans** — a thin bar under a project's stages (*Atlas go-live night*) opens that plan;
+  see [Activities](#activities). With write access, drag the bar to move the whole plan to other days, or its
+  edges to give it free days before or after its steps (room to add more). After such a change the plan's date
+  becomes *Awaiting approval*, with a note saying what changed (*Dates changed on the timeline: Sun 20 Dec – Mon 21 Dec → Sun 27 Dec – Mon 28 Dec*);
+  a note you wrote yourself is kept after it.
 
 **Stage details.** Click any bar (or an item in *Next 14 days*) to open its card: dates, length, whether it is done,
 in progress (with days left) or upcoming, its **status** (*Planned, In progress, Completed, Blocked*, set in the stage
 editor), the stage's comment, the project description, all of its stages with the current one marked
 *now*, the team and every environment link.
+
+**Tasks of a stage.** The card lists the stage's tasks — GitHub issues of the data repository, with their state,
+assignees and how many are done — and, with write access, **Add task** makes a new issue there and links it to the
+stage (its number goes into the stage's `tasks`). The link is kept in the stage only: an issue made on GitHub joins a
+stage when its number is written into `tasks`.
 
 **A team per stage.** A stage can have its own people for a role — say, other QA on UAT2 — marked *only this stage*;
 every other role comes from the project. Roles nobody holds are listed on one *Not assigned* line with **Assign**,
@@ -137,10 +165,12 @@ The portfolio at a glance: four counters and a table.
 Everything about one project on one page, top to bottom:
 
 - **Contact persons** — the team by role; each name opens a contact card with e-mail and phone to copy.
-- **Its own timeline** — the project's stages on a calendar (dragging works here too).
+- **Its own timeline** — the project's stages on a calendar (dragging works here too). A click on a stage opens
+  the same card as on the Timeline right under the chart, with the chosen stage framed in its colour; *Escape* or
+  the cross closes it.
 - **Stages** — one row per stage: **type**, **label** (its own name, e.g. *UAT2*, or *—*), **dates** and
   **comment**. Click a row to see the stage's team — own roles marked *only this stage*, the rest from the
-  project — and to edit it.
+  project — its tasks (with *Add task*), and to edit it.
 - **Environments** — DEV, UAT, PROD and so on, each with its links (Grafana, Azure subscriptions, GitHub,
   CI pipelines, designs, runbooks, status pages…), shown with a fitting icon.
 - **Activities** — the project's [activity plans](#activities) (release nights, cutovers), and *+ New plan*.
@@ -247,6 +277,38 @@ and opens a project, a person or an environment link straight from the results. 
 
 ![Search](docs/img/10-search.png)
 
+## Agents
+
+For teams whose work is partly done by AI agents (Claude sessions and the like). Each agent reports its own state
+into `agents/<role>.yaml` — *working*, *waiting for you*, *failed*, *idle* or *done*, with the project, the task and
+a link to its report — and the page shows **one card per agent and project**:
+
+- agents that need you first: **STUCK** (working, but silent for longer than it said it would take), **FAILED**,
+  and **Waiting for you** with the question to answer;
+- each card: the task, since when, the last update, the report, and *Open session* when the agent said which
+  session runs it;
+- **Today's changes** — every report of the day in columns (time, agent, project, state, task), sortable by any
+  column.
+
+The demo has five fictional agents: one working on the Orion CRM cutover, one waiting for a go / no-go answer on
+Atlas UAT2, one failed nightly load in Helios Data, one idle and one done. **Scrum Master** (Settings → *Hire Scrum
+Master*) is a GitHub Actions bot for your own repository: it checks the agents on a schedule and opens an issue for
+an agent that is stuck or failed.
+
+## Jobs and Issues
+
+Two tabs that look outside the data repository, both read live from GitHub with the viewer's token:
+
+- **Jobs** — the latest GitHub Actions run of each workflow in the repositories you watch (*Configure*: all
+  workflows or only some, on the main branch or another). A project lists the repositories that belong to it, and
+  its page shows their runs; failed runs also show on Red Flag. The **jobs bot** (Settings → *Jobs bot*) collects
+  the runs every 30 minutes into the branch `tracker-jobs`, so everyone sees them; private repositories it cannot
+  read are read in the browser with your own token (*Tokens*).
+- **Issues** — the issues of the repositories you choose (optionally only those with certain labels): open,
+  closed or all, each with its whole history.
+
+Both are empty in this demo: they need repositories of your own.
+
 ## Settings
 
 - **Workspace** — the workspace name and the optional **Jira address** (ticket keys in notes then link to Jira).
@@ -254,8 +316,11 @@ and opens a project, a person or an environment link straight from the results. 
 - **Roles** — the roles people can have; *primary* roles are shown as project leads.
 - **Teams** — the teams people work in, with their colour on a plan's *Teams* view.
 - **Activity statuses** — the statuses of activities, in order, with their colours.
+- **Date statuses of plans** — whether a plan's date is settled (*Date confirmed*, *Awaiting approval*, *Date blocked*).
 - **Stage statuses** — the statuses of stages; a stage past its end whose status is not green (*Completed*) is on Red Flag.
+- **Tabs** — turn off tabs nobody in the workspace uses (Jobs, Issues, Agents…), for everyone.
 - **Automatic data check** — installs the data check bot (see [below](#automatic-fixes-add-the-data-check-bot-to-your-repository)).
+- **Jobs bot** and **Scrum Master** — install, update or remove the other two bots, the same way.
 - **Connection** — which repository and branch are open, and whether you can edit.
 - **Notes repository** — where your own notes are kept (see [Private notes](#private-notes-a-repository-of-your-own)).
 
@@ -347,6 +412,7 @@ notes strip is swiped.
 ## How the data is stored
 
 ```
+README-TRACKER.md      # written by the app: what every file is for, how they link, every format
 config/                # settings; config/README.md describes every file and its format
   tracker.yaml         # workspace settings
   stage-types.yaml     # catalog of stage types
@@ -354,11 +420,20 @@ config/                # settings; config/README.md describes every file and its
   members.yaml         # members
   teams.yaml           # catalog of teams
   activity-statuses.yaml # statuses of activities (optional: defaults are used without it)
+  date-statuses.yaml   # whether a plan's date is settled (optional)
   stage-statuses.yaml  # statuses of stages (optional: defaults are used without it)
+  jobs.yaml            # repositories the Jobs tab watches (optional)
+  issues.yaml          # repositories the Issues tab shows (optional)
+  scrum-master.yaml    # Scrum Master's schedule and reminders (optional)
 projects/<id>.yaml     # one file per project; <id> is the file name
 activities/<name>.yaml # one file per activity plan (a release night…), named after the plan
 notes/<YYYY-MM>.yaml   # Notes: one file per month
+agents/<role>.yaml     # each AI agent's own state (written by the agents)
 ```
+
+The complete reference — every file, every field and how they point at each other — is
+[README-TRACKER.md](README-TRACKER.md) (see [below](#the-tracker-description-readme-trackermd)); the sections that
+follow show the main files with examples from this demo.
 
 Dates are `YYYY-MM-DD` and inclusive. Ids are short words (`acceptance`, `olivia`, `atlas-payments`) that other
 files refer to. Every file below is taken from this demo.
@@ -616,11 +691,24 @@ Because it is all git:
 - access is exactly the repository's access: a private repository stays private;
 - with the automatic data check installed, a slip made by hand is fixed or reported automatically.
 
+## The tracker description: README-TRACKER.md
+
+Every data repository the tracker can write to gets a [`README-TRACKER.md`](README-TRACKER.md) at its root: where
+each file is and what it is for, the format of every file with an example, how the files point at each other (ids,
+a stage's tasks, the project's GitHub Project, jobs, plans, notes, agents) and who writes what. A new repository
+gets it with the starter files; an existing one the first time it is opened with write access, and again whenever
+the tracker's description gets a new version (the first line, `<!-- tracker-readme: 2 -->`, says which). It is
+written by the app, so editing it by hand does not last.
+
+The same text is one click away in the app: the **⋯** menu in the header → **Copy tracker description** — handy for
+a wiki page, a ticket, or an AI assistant that has to work with the data.
+
 ## Using your own data
 
 1. Create a repository (private is fine). If it is empty, the tracker fills it with a small starter set by itself —
    one example project with stages around today (a stage comment, a stage's own team, links in two sections),
    three people, roles, stage types and an activity plan for the release evening — so there is something to see.
+   It also gets [`README-TRACKER.md`](#the-tracker-description-readme-trackermd), the description of every file.
    An empty notes repository likewise gets a short `notes/README.md` and a first note.
 2. Open [tracker.kosphere.com](https://tracker.kosphere.com), choose **Connect**, and enter the repository and a
    GitHub token limited to it (*Contents: Read* to view, *Read and write* to edit).
@@ -631,7 +719,7 @@ Without a token the site is read-only, as in this demo.
 
 ## What is in this demo
 
-- **18 projects** covering the whole life cycle around late November 2026: just starting (Lyra AI, Kepler Search),
+- **18 projects** covering the whole life cycle around mid-December 2026 (stage statuses as of 16 December): just starting (Lyra AI, Kepler Search),
   in development, integration, acceptance (several UAT rounds), security review, pilots in two cities,
   a data migration with a weekend cutover, launched with hypercare, a year-end freeze, a project on hold,
   a fixed-deadline release, one finished (Comet Analytics), one being retired (Legacy Billing Sunset)
@@ -639,6 +727,8 @@ Without a token the site is read-only, as in this demo.
 - **3 activity plans**: the Atlas go-live night (parallel steps, a blocked security re-check, a step waiting
   for a vendor), the Orion CRM cutover weekend, and a finished UAT environment refresh;
 - **24 people** in 12 roles, with (fictional) contacts;
-- **47 notes** from October to December 2026, one of them with a list.
+- **47 notes** from October to December 2026, one of them with a list; the older ones are done, a few recent ones
+  are still open (Red Flag's *Note Alert*);
+- **5 AI agents** on the Agents tab, all fictional: working, waiting for an answer, failed, idle and done.
 
 If you like the tracker, a ⭐ on this repository is appreciated.

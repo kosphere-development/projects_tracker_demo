@@ -1,0 +1,6 @@
+# Statuses of the steps of an activity plan, in this order (Settings → Activity statuses).
+- { id: planned, name: Planned, color: slate }
+- { id: in_progress, name: In progress, color: blue }
+- { id: blocked, name: Blocked, color: red }
+- { id: dependency, name: Dependency, color: orange }
+- { id: done, name: Done, color: green }

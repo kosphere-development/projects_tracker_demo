@@ -1,0 +1,4 @@
+# Is a plan's date settled? (Settings → Date statuses of plans)
+- { id: confirmed, name: Date confirmed, color: green }
+- { id: awaiting_approval, name: Awaiting approval, color: orange }
+- { id: blocked, name: Date blocked, color: red }

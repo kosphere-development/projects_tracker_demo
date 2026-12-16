@@ -1,0 +1,9 @@
+# Agent status: written by kosphere_development/scripts/tracker.py agent, one commit per change.
+# Demo data: fictional agents.
+agent: mobile-developer
+state: idle
+since: "2026-12-15T18:00:00+01:00"
+updated: "2026-12-15T18:00:00+01:00"
+history:
+  - { at: "2026-12-15T11:00:00+01:00", state: working, project: nova-mobile, expect: 240, task: "Release 3.2: push notification settings" }
+  - { at: "2026-12-15T18:00:00+01:00", state: idle, project: nova-mobile, task: "Waits for the store review of 3.2" }

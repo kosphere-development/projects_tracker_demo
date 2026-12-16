@@ -1,28 +1,29 @@
 # Notes tab demo data (fictional). One file per month; notes grouped by day.
 2026-12-01:
-  - { text: Ask about model evaluation datasets, person: samuel, project: lyra-ai }
+  - { text: Ask about model evaluation datasets, person: samuel, project: lyra-ai, done: true }
 2026-12-02:
-  - { text: Who owns the ERP cut-over checklist?, person: lucas, project: titan-erp }
-  - { text: Confirm UAT2 start date, person: yuki, project: vega-portal }
-  - { text: Ask for the customer portal brand assets, person: mei, project: vega-portal }
+  - { text: Who owns the ERP cut-over checklist?, person: lucas, project: titan-erp, done: true }
+  - { text: Confirm UAT2 start date, person: yuki, project: vega-portal, done: true }
+  - { text: Ask for the customer portal brand assets, person: mei, project: vega-portal, done: true }
 2026-12-03:
   - text: |-
       Ask Olivia before the steering meeting:
       - budget for Q1
       - hiring plan for QA
     person: olivia
+    done: true
 2026-12-04:
-  - { text: Are refunds in scope for the UAT2 sign-off?, person: yuki, project: atlas-payments }
-  - { text: Check certificate expiry dates, person: chloe }
-  - { text: Prepare questions for the quarterly review, person: olivia }
+  - { text: Are refunds in scope for the UAT2 sign-off?, person: yuki, project: atlas-payments, done: true }
+  - { text: Check certificate expiry dates, person: chloe, done: true }
+  - { text: Prepare questions for the quarterly review, person: olivia, done: true }
 2026-12-08:
-  - { text: "Pen test: which findings must be fixed before go-live?", person: fatima, project: atlas-payments }
-  - { text: Ask about the freeze period before holidays, person: marcus }
-  - { text: Agree on on-call rotation for December, person: arjun }
-  - { text: Get the go-live checklist sign-off, person: daniel, project: orion-crm }
-  - { text: Ask the API partners about rate-limit changes, person: rahul, project: pegasus-api }
+  - { text: "Pen test: which findings must be fixed before go-live?", person: fatima, project: atlas-payments, done: true }
+  - { text: Ask about the freeze period before holidays, person: marcus, done: true }
+  - { text: Agree on on-call rotation for December, person: arjun, done: true }
+  - { text: Get the go-live checklist sign-off, person: daniel, project: orion-crm, done: true }
+  - { text: Ask the API partners about rate-limit changes, person: rahul, project: pegasus-api, done: true }
 2026-12-10:
-  - { text: Demo of the analytics dashboards, project: comet-analytics }
+  - { text: Demo of the analytics dashboards, project: comet-analytics, done: true }
 2026-12-15:
   - { text: Confirm the go / no-go call participants for 21 Dec, person: amara, project: atlas-payments }
   - { text: Ask about access to the production logs, person: ivan, project: helios-data }
