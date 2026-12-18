@@ -1,10 +1,10 @@
-# Agent status: written by kosphere_development/scripts/tracker.py agent, one commit per change.
+# Agent status: written by report-to-scrum-master/report.py (Projects Tracker), one commit per change.
 # Demo data: fictional agents.
 agent: web-qa
 state: waiting_for_owner
-since: "2026-12-15T17:10:00+01:00"
-updated: "2026-12-15T17:10:00+01:00"
+since: "2026-12-18T13:10:00+01:00"
+updated: "2026-12-18T13:10:00+01:00"
 question: "Ship UAT2 with 2 minor findings open?"
 history:
-  - { at: "2026-12-15T13:00:00+01:00", state: working, project: atlas-payments, expect: 180, task: "UAT2 regression: checkout and refunds" }
-  - { at: "2026-12-15T17:10:00+01:00", state: waiting_for_owner, project: atlas-payments, task: "UAT2 regression: 2 minor findings left", question: "Ship UAT2 with 2 minor findings open?" }
+  - { at: "2026-12-18T10:00:00+01:00", state: working, project: atlas-payments, expect: 180, task: "UAT2 regression: checkout and refunds" }
+  - { at: "2026-12-18T13:10:00+01:00", state: waiting_for_owner, project: atlas-payments, task: "UAT2 regression: 2 minor findings left", question: "Ship UAT2 with 2 minor findings open?" }

@@ -250,7 +250,7 @@ updated: "2026-12-16T16:51:30+02:00"
 expected_minutes: 60
 history:
   - { session: local_0a1b2c3d-1234-4abc-8def-0123456789ab, at: "2026-12-16T16:51:30+02:00", state: working, project: alpha, expect: 60, task: "What it is doing" }
-  - { session: local_0a1b2c3d-1234-4abc-8def-0123456789ab, at: "2026-12-16T17:20:02+02:00", state: done, project: alpha, report: "https://github.com/acme/app/commit/abc1234" }
+  - { session: local_0a1b2c3d-1234-4abc-8def-0123456789ab, at: "2026-12-16T17:20:02+02:00", state: done, project: alpha, result: "Page built, 12 tests pass", report: "https://github.com/acme/app/commit/abc1234" }
 ```
 
 `state` is one of working, waiting_for_owner, failed, idle or done. `history` has one line per change, the newest
@@ -260,7 +260,8 @@ last; the newest line of each project is that project's card. Each entry stays o
 - **Top:** `state`, `since`, `updated`, `expected_minutes`, `question` (what the owner must decide, while
   waiting); files from before 2026-12-13 also have `project`, `task`, `report`, `person`, `parent`, `session` here.
 - **History line:** `at` and `state` (required), `session` (`local_…`, the Claude session), `project`, `parent`
-  (the agent whose session launched this one), `expect` (minutes it may stay silent), `task`, `report`, `question`.
+  (the agent whose session launched this one), `expect` (minutes it may stay silent), `task`, `result` (how the
+  work ended, in a few words: what came out, or why it stopped, such as "Stopped by the user"), `report`, `question`.
 
 ## How things are linked
 

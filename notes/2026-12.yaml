@@ -30,3 +30,8 @@
   - { text: Collect holiday availability from the team, person: kenji }
 2026-12-18:
   - { text: Year-end retrospective topics, person: sofia }
+2026-12-21:
+  - { text: Walk through the rollback plan before the go-live night, person: ivan, project: atlas-payments }
+  - { text: "Hypercare: who answers the support queue on the first weekend?", person: daniel, project: orion-crm }
+2026-12-22:
+  - { text: Ask about the January capacity of the QA team, person: hanna }

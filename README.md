@@ -9,6 +9,9 @@ It has **no server and no database**. All data is plain YAML in a GitHub reposit
 commits those files straight from the browser. This repository is the public demo data the live site opens by
 default — everything in it (companies, people, contacts, links, ids) is fictional.
 
+The app is dark by default, with a light theme one click away (the sun in the header, or Settings → *Appearance*);
+the side menu folds to icons (*Collapse*), and while data loads the page shows its outline in grey.
+
 ![Timeline](docs/img/01-timeline.png)
 
 ---
@@ -41,6 +44,10 @@ default — everything in it (companies, people, contacts, links, ids) is fictio
 
 The first page: what needs attention today, worked out from the data (it has no file of its own).
 
+![Red Flag](docs/img/33-red-flag.png)
+
+- **Agents** — an agent that failed or went silent, and every agent **waiting for you** with its question
+  (see [Agents](#agents)).
 - **Note Alert** — open notes from past days, newest first, with the person and project each is about.
 - **Projects now** — every project with something wrong, on a short timeline where the line is today: stages past
   their end that are not completed, blocked steps of plans that have started, steps past their end that are not
@@ -55,7 +62,9 @@ The home page: every project as a row, every stage as a coloured bar on one shar
 
 - **Today line** — a red dashed line marks today; the part of each bar already behind us is drawn solid and the
   rest light, so progress is visible at a glance.
-- **Zoom and move** — Month / Quarter / Year presets, zoom buttons, Ctrl/⌘ + scroll or pinch to zoom,
+- **Hide completed** and **Hide planned** — two boxes above the chart (with how many stages each hides) make it
+  compact: only what is under way stays. *Highlight by status* on a project's chart colours its stages by status.
+- **Zoom and move** — Week / Month / Quarter / Year presets, *Fit* to show every stage, zoom buttons, Ctrl/⌘ + scroll or pinch to zoom,
   drag or scroll sideways to move, arrows to page and **Today** to jump back.
 - **Drag to change dates** (with write access, mouse) — drag a bar to move the stage, drag its left or right edge
   to change the start or the end. Changed bars get a dashed frame and a bar at the bottom offers **Save** (one
@@ -135,6 +144,9 @@ in **hours** — what happens when, in which order, and who does it.
   note (who approves, why it is blocked). Change it right on the plan page, next to the date (one commit), or in
   *Edit plan*. It shows on the plan's card and in colour on its marker on the main timeline. The list is the
   same for every project; Settings → *Date statuses of plans* lets you change it.
+- **In progress, Upcoming, Past** — the list comes in three blocks; *Hide past* and *Hide upcoming* leave what is
+  running now, and *Plans on a timeline* shows the plans on a calendar of their own.
+- **A new person right from a step** — *Responsible → + New person…* adds someone who is not in Members yet.
 - **Statuses** — *Planned, In progress, Blocked, Dependency, Done* by default; their names, order and colours
   are set in Settings → *Activity statuses*.
 - On a **project page**, the *Activities* block lists the project's plans and starts a new one.
@@ -162,23 +174,34 @@ The portfolio at a glance: four counters and a table.
 
 ## Project page
 
-Everything about one project on one page, top to bottom:
+Everything about one project on one page, in two columns: the project's work on the left, its people and links
+on the right.
 
 - **Contact persons** — the team by role; each name opens a contact card with e-mail and phone to copy.
 - **Its own timeline** — the project's stages on a calendar (dragging works here too). A click on a stage opens
   the same card as on the Timeline right under the chart, with the chosen stage framed in its colour; *Escape* or
   the cross closes it.
-- **Stages** — one row per stage: **type**, **label** (its own name, e.g. *UAT2*, or *—*), **dates** and
-  **comment**. Click a row to see the stage's team — own roles marked *only this stage*, the rest from the
+- **Stages** — folded to one line (*Stages (9) · now: Pen test*) until you open it; then one thin row per stage:
+  **type**, **label** (its own name, e.g. *UAT2*, or *—*), **dates** and **comment**. Click a row to see the stage's team — own roles marked *only this stage*, the rest from the
   project — its tasks (with *Add task*), and to edit it.
 - **Environments** — DEV, UAT, PROD and so on, each with its links (Grafana, Azure subscriptions, GitHub,
   CI pipelines, designs, runbooks, status pages…), shown with a fitting icon.
 - **Activities** — the project's [activity plans](#activities) (release nights, cutovers), and *+ New plan*.
 - **Project links in sections** — see below.
-- **Questions about this project** — at the bottom: the open notes about the project from Notes, by day, with
+- **Agents** — the AI agents working on this project, with their state, task and [result](#agents).
+- **Questions about this project** — the open notes about the project from Notes, by day, with
   the person each is for (*Show done* for the rest); *Open in Notes* opens them there, filtered.
 
 ![Project page](docs/img/06-project.png)
+
+**Customize layout.** The button at the top lets you arrange the page the way you work: drag a block by its name
+(or use its arrows) to move it, **⇄** moves it to the other column, **◫** makes a block of the main column half or
+full width, and the eye hides it (hidden blocks wait in a list to be shown again). The side column can be
+*Narrow*, *Medium* or *Wide*; *Reset layout* brings the default back. The layout is yours and the same for every
+project: it is kept in this browser and, when you have a [notes repository of your own](#private-notes-a-repository-of-your-own),
+also there (`config/project-layout.json`), so it follows you to other browsers.
+
+![Customize layout](docs/img/36-project-customize.png)
 
 With write access, each part has its own **Edit** button — details, stages, people, environments, each links
 section — and projects can be created and deleted. Every save is a commit to the data repository; if someone
@@ -220,6 +243,7 @@ A day-by-day list of what to ask whom — and a quick view of how busy each day 
   *Next week* or any date. One commit (two when it moves to another month: it is added there first).
 - **Several lines and lists** — Shift+Enter starts a new line (Enter saves); lines starting with `- ` or `1. `
   are shown as a list.
+- **A new person from a note** — the *Person* list of a note has *+ New person…*, for someone not in Members yet.
 - On a **person's page** their open notes are listed: what to ask them next time you meet.
 
 ![Notes](docs/img/09-notes.png)
@@ -263,7 +287,8 @@ The setting is saved in this browser for this shared repository; *Stop using thi
 
 ## Members
 
-Everyone in the workspace with their roles and number of projects. A person's page shows their contacts, roles,
+Everyone in the workspace in a table — **Name, Role, Team, Email, Phone** — filtered by role, project or team.
+A person's page shows their contacts, roles,
 the projects they are on (with their role in each), those projects on a timeline, and the open notes about them.
 
 ![Members](docs/img/07-people.png)
@@ -279,21 +304,35 @@ and opens a project, a person or an environment link straight from the results. 
 
 ## Agents
 
-For teams whose work is partly done by AI agents (Claude sessions and the like). Each agent reports its own state
-into `agents/<role>.yaml` — *working*, *waiting for you*, *failed*, *idle* or *done*, with the project, the task and
-a link to its report — and the page shows **one card per agent and project**:
+For teams whose work is partly done by AI agents (Claude, GitHub Copilot and the like). Each agent reports its own
+state with a small script — *working*, *waiting for you*, *failed*, *idle* or *done*, with the project, the task,
+**how it ended** and a link to its report — and the page shows **one card per agent and project**:
+
+![Agents](docs/img/34-agents.png)
 
 - agents that need you first: **STUCK** (working, but silent for longer than it said it would take), **FAILED**,
   and **Waiting for you** with the question to answer;
-- each card: the task, since when, the last update, the report, and *Open session* when the agent said which
-  session runs it;
-- **Today's changes** — every report of the day in columns (time, agent, project, state, task), sortable by any
-  column.
+- **All agents** — each card's state, project, task, since when and the last update; idle and done ones behind
+  *Show idle and done*;
+- **Result** — how a piece of work ended, in a few words: *Merged, 38 new tests pass*, *Stopped: source table
+  locked*, or *Stopped by the user* when you stopped the session yourself;
+- **Today's changes** — every report of the day in columns (time, agent, project, state, task, result), sortable
+  by any column;
+- an agent's page — its state now and its last 20 changes; *Open session* when the agent said which session runs it.
+
+![An agent](docs/img/35-agent.png)
+
+**Where agents report.** Agents that work in this data repository write `agents/<role>.yaml` here. Agents that work
+in **other repositories** (your code) report there instead: **Configure** on the Agents page lists those
+repositories, and **Install** copies the skill *report-to-scrum-master* with its script into each one
+(`.github/skills/`). The agents then write their state into that repository's own branch `scrum-master-report`
+(only `agents/` files, no code), the page reads it from there, and no key to the data repository is needed.
+*Update* brings a newer skill, *Remove* deletes it again. Each project page lists its own agents.
 
 The demo has five fictional agents: one working on the Orion CRM cutover, one waiting for a go / no-go answer on
-Atlas UAT2, one failed nightly load in Helios Data, one idle and one done. **Scrum Master** (Settings → *Hire Scrum
-Master*) is a GitHub Actions bot for your own repository: it checks the agents on a schedule and opens an issue for
-an agent that is stuck or failed.
+Atlas UAT2, one failed nightly load in Helios Data, one stopped by the user in Nova Mobile and one done.
+**Scrum Master** (Settings → *Hire Scrum Master*) is a GitHub Actions bot for your own repository: it checks the
+agents on a schedule — those of the work repositories too — and opens an issue for an agent that is stuck or failed.
 
 ## Jobs and Issues
 
@@ -323,6 +362,10 @@ Both are empty in this demo: they need repositories of your own.
 - **Jobs bot** and **Scrum Master** — install, update or remove the other two bots, the same way.
 - **Connection** — which repository and branch are open, and whether you can edit.
 - **Notes repository** — where your own notes are kept (see [Private notes](#private-notes-a-repository-of-your-own)).
+- **Appearance** — *Dark* (the default) or *Light*.
+
+A stage whose status is not in the list (its id was changed or removed in `config/stage-statuses.yaml`) shows grey;
+a banner lists such statuses and **Replace with** puts one from the list in their place, in one commit.
 
 ![Settings](docs/img/11-settings.png)
 
@@ -407,6 +450,8 @@ notes strip is swiped.
   <img src="docs/img/12-mobile-notes.png" alt="Notes on a phone" width="300">
   &nbsp;
   <img src="docs/img/13-mobile-timeline.png" alt="Timeline on a phone" width="300">
+  &nbsp;
+  <img src="docs/img/37-mobile-agents.png" alt="Agents on a phone" width="300">
 </p>
 
 ## How the data is stored
@@ -719,7 +764,7 @@ Without a token the site is read-only, as in this demo.
 
 ## What is in this demo
 
-- **18 projects** covering the whole life cycle around mid-December 2026 (stage statuses as of 16 December): just starting (Lyra AI, Kepler Search),
+- **18 projects** covering the whole life cycle around mid-December 2026 (stage statuses as of 18 December): just starting (Lyra AI, Kepler Search),
   in development, integration, acceptance (several UAT rounds), security review, pilots in two cities,
   a data migration with a weekend cutover, launched with hypercare, a year-end freeze, a project on hold,
   a fixed-deadline release, one finished (Comet Analytics), one being retired (Legacy Billing Sunset)
@@ -727,8 +772,9 @@ Without a token the site is read-only, as in this demo.
 - **3 activity plans**: the Atlas go-live night (parallel steps, a blocked security re-check, a step waiting
   for a vendor), the Orion CRM cutover weekend, and a finished UAT environment refresh;
 - **24 people** in 12 roles, with (fictional) contacts;
-- **47 notes** from October to December 2026, one of them with a list; the older ones are done, a few recent ones
-  are still open (Red Flag's *Note Alert*);
-- **5 AI agents** on the Agents tab, all fictional: working, waiting for an answer, failed, idle and done.
+- **50 notes** from October to December 2026, one of them with a list; the older ones are done, a few recent ones
+  are still open (Red Flag's *Note Alert*) and a few are for the days ahead;
+- **5 AI agents** on the Agents tab, all fictional, reporting on 18 December: working, waiting for an answer,
+  failed, stopped by the user and done, each with the result of its work.
 
 If you like the tracker, a ⭐ on this repository is appreciated.
